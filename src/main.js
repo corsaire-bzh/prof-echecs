@@ -12,13 +12,21 @@ import { playScreen } from './play.js';
 import { suggestLevel } from './progress.js';
 import { store } from './store.js';
 import { btn, h, head } from './ui.js';
+import { yoursRow, yoursScreen } from './yours.js';
 
 let engine;
 const getEngine = () => {
   if (!engine || engine.failed) engine = new Engine(new Worker('engine/stockfish-19-lite-single.js'));
   return engine;
 };
-const go = (route, replace) => { if (replace) location.replace(`#${route}`); else location.hash = route; };
+// Chaque page retient d'où elle vient (history.state.from). Une page remplacée garde l'origine de la précédente.
+let here = null, kept = null;
+const go = (route, replace) => {
+  if (!replace) location.hash = route;
+  else if (route !== location.hash.slice(1)) { kept = history.state; location.replace(`#${route}`); }
+};
+// Remonte à une page : en arrière si on en vient, pour ne pas l'empiler deux fois, sinon en remplaçant la page actuelle.
+go.up = (route) => { if (history.state?.from === route) history.back(); else go(route, true); };
 
 function home(root) {
   const saved = store.game, game = saved && new Game(saved), next = nextLesson();
@@ -31,6 +39,7 @@ function home(root) {
   if (due) root.append(h('div', { class: 'stack', style: 'margin-top:10px' }, h('button', { class: 'row', onclick: () => go('review') }, h('span', {}, 'Revois tes erreurs', h('small', {}, `${due} position${due > 1 ? 's' : ''} à rejouer`)), h('em', {}, 'Jouer'))));
   root.append(h('h2', {}, 'Apprendre'), h('div', { class: 'stack' }, [['lessons', 'Leçons', 'Bases, ouverture, milieu de jeu, finale, défis'], ['progress', 'Mes progrès', 'Parties, analyses, erreurs fréquentes'], ['words', 'Lexique', 'Les mots des échecs, expliqués simplement']]
     .map(([r, t, s]) => h('button', { class: 'row', onclick: () => go(r) }, h('span', {}, t, h('small', {}, s))))));
+  root.append(h('h2', {}, 'Inventer'), yoursRow(go));
   const musics = h('div', { class: 'seg', style: 'grid-template-columns:1fr 1fr', role: 'group', 'aria-label': 'Musique' });
   const drawMusics = () => musics.replaceChildren(...CHOICES.map(({ id, name }) => h('button', { style: 'min-height:52px', 'aria-pressed': String(choiceOf(store.settings) === id), onclick: () => {
     store.settings = withChoice(store.settings, id); setMusic(store.settings); drawMusics();
@@ -76,9 +85,11 @@ function words(root) {
     h('div', { class: 'stack', style: 'margin-top:28px' }, h('button', { class: 'row', onclick: () => go('about') }, h('span', {}, 'À propos et licences', h('small', {}, 'Stockfish, chess.js, Capacitor, sons')), h('em', {}, 'Ouvrir'))));
 }
 
-const ROUTES = { '': home, new: newGame, play: (r, ...a) => (store.game ? playScreen(r, ...a) : go('new', true)), lessons: lessonsScreen, lesson: lessonScreen, progress: progressScreen, analysis: analysisScreen, moment: momentScreen, review: reviewScreen, daily: dailyScreen, friends: friendsScreen, friend: friendScreen, words, about: aboutScreen };
+const ROUTES = { '': home, new: newGame, play: (r, ...a) => (store.game ? playScreen(r, ...a) : go('new', true)), lessons: lessonsScreen, lesson: lessonScreen, progress: progressScreen, analysis: analysisScreen, moment: momentScreen, review: reviewScreen, daily: dailyScreen, friends: friendsScreen, friend: friendScreen, words, about: aboutScreen, yours: yoursScreen };
 let leave;
 function render() {
+  if (!history.state) history.replaceState(kept || { from: here }, '');
+  kept = null; here = location.hash.slice(1);
   leave?.(); document.querySelectorAll('dialog').forEach((d) => d.close());
   const [name, ...args] = location.hash.slice(1).split('/');
   const root = document.getElementById('app');

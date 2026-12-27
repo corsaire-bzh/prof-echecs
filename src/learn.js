@@ -141,7 +141,7 @@ export function progressScreen(root, _, go) {
   root.append(themes.length ? h('div', { class: 'stack' }, themes.slice(0, 4).map((t) => h('button', { class: 'row', onclick: () => go(`lesson/${THEMES[t.theme].lesson}`) },
     h('span', {}, THEMES[t.theme].name, h('small', {}, `${t.count} fois. ${THEMES[t.theme].advice}`)), h('em', {}, 'Leçon')))) : h('p', { class: 'soft' }, 'Analyse une partie pour les découvrir.'));
   root.append(h('h2', {}, 'Tes parties'), h('div', { class: 'stack' }, all.map(({ last: r, tries }) => h('button', { class: 'row', disabled: r.moves.length < 2, onclick: () => go(`analysis/${r.id}`) },
-    h('span', {}, `${outcome(r)}, ${Math.ceil(r.moves.length / 2)} coups`, h('small', {}, `${date(r.date)}, ${r.friend ? `contre ${r.friend}` : `niveau ${levelOf(r.level).name}`}${tries > 1 ? `, reprise ${tries - 1} fois` : ''}`)), h('em', {}, r.analysis ? `${r.analysis.accuracy} %` : 'Analyser')))));
+    h('span', {}, `${outcome(r)}, ${Math.ceil(r.moves.length / 2)} coup${r.moves.length > 2 ? 's' : ''}`, h('small', {}, `${date(r.date)}, ${r.friend ? `contre ${r.friend}` : `niveau ${levelOf(r.level).name}`}${tries > 1 ? `, reprise ${tries - 1} fois` : ''}`)), h('em', {}, r.analysis ? `${r.analysis.accuracy} %` : 'Analyser')))));
 }
 
 export function analysisScreen(root, getEngine, go, id) {

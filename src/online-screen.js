@@ -97,8 +97,8 @@ export function friendsScreen(root, _, go) {
 const REFUSED = 'L\'invitation n\'a pas été acceptée. Si c\'est une erreur, demande un nouveau code à ton copain.';
 export function friendScreen(root, _, go, code) {
   const mine = games().find((g) => g.code === code);
-  if (!SERVER || !mine) return go(SERVER ? 'friends' : '', true);
-  if (mine.refused) { dropGame(code); root.append(head('À distance'), h('p', {}, REFUSED), btn('Mes parties', () => go('friends', true), 'go')); return; }
+  if (!SERVER || !mine) return go.up(SERVER ? 'friends' : '');
+  if (mine.refused) { dropGame(code); root.append(head('À distance'), h('p', {}, REFUSED), btn('Mes parties', () => go.up('friends'), 'go')); return; }
   let shown = '', orientation = null, linked = false, slow, note = '', leaving = false;
   const who = h('b'), status = h('span', { class: 'soft' }), took = h('div', { class: 'took' }), boardEl = h('div'), strip = h('div', { class: 'strip' }), prof = coach();
   const table = h('div', { hidden: true, style: 'display:contents' }, h('div', { class: 'who friend' }, who, status, took), boardEl, strip), wait = h('div');
@@ -119,10 +119,10 @@ export function friendScreen(root, _, go, code) {
     onGone: (elsewhere) => {
       clearTimeout(slow);
       if (leaving) return;
-      if (elsewhere) { prof.say('Cette partie est ouverte sur un autre appareil.', { kind: 'warn', actions: [['Mes parties', () => go('friends', true)]] }); return; }
+      if (elsewhere) { prof.say('Cette partie est ouverte sur un autre appareil.', { kind: 'warn', actions: [['Mes parties', () => go.up('friends')]] }); return; }
       const known = games().find((g) => g.code === code), s = link?.state;
       const why = (s ? !!s.foe && !s.ok && !s.host : known?.wait) ? REFUSED : s?.foe && !s.ok ? 'Ton copain est reparti avant ta réponse. Crée un nouveau code pour l\'inviter.' : 'Cette partie n\'existe plus. Une partie est effacée après 7 jours sans coup, une invitation après 24 heures.';
-      dropGame(code); wait.replaceChildren(); board.set({ fen: board.fen || new Chess().fen(), orientation: orientation || 'w' }); prof.say(why, { kind: 'warn', actions: [['Mes parties', () => go('friends', true)]] }); menuBtn.hidden = true;
+      dropGame(code); wait.replaceChildren(); board.set({ fen: board.fen || new Chess().fen(), orientation: orientation || 'w' }); prof.say(why, { kind: 'warn', actions: [['Mes parties', () => go.up('friends')]] }); menuBtn.hidden = true;
     } });
 
   // La partie finie rejoint « Mes progrès », pour pouvoir l'analyser.
@@ -180,7 +180,7 @@ export function friendScreen(root, _, go, code) {
   async function refuse() {
     leaving = true;
     try { await cancelGame(code, mine.token); } catch (e) { if (!e.gone) { leaving = false; prof.say([e.message, 'La demande n\'est pas encore refusée.'], { kind: 'warn', actions: [['Répondre', draw]] }); return; } }
-    link.close(); dropGame(code); go('friends', true);
+    link.close(); dropGame(code); go.up('friends');
   }
   function askQuit() {
     const s = link.state, playing = s?.ok && !s.result;
@@ -192,7 +192,7 @@ export function friendScreen(root, _, go, code) {
     try { last = await quitGame(code, mine.token); }
     catch (e) { leaving = false; prof.say([e.message, 'La partie reste dans ta liste : tu pourras la quitter plus tard.'], { kind: 'warn', actions: [['Continuer', draw]] }); return; }
     if (last?.result) record(last);
-    link.close(); dropGame(code); go('friends', true);
+    link.close(); dropGame(code); go.up('friends');
   }
   function invite(s) {
     const text = `Viens jouer aux échecs avec moi ! Dans l'appli Prof d'échecs, touche « Jouer à distance » et entre le code ${showCode(code)} (valable 24 heures).`;
@@ -200,7 +200,7 @@ export function friendScreen(root, _, go, code) {
       const copy = btn('Copier l\'invitation', async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copié !'; } catch { copy.textContent = 'Recopie le code à la main'; } setTimeout(() => { copy.textContent = 'Copier l\'invitation'; }, 2500); }, 'go');
       wait.append(h('p', { class: 'soft', style: 'margin-top:18px' }, 'Donne ce code à ton copain :'), h('div', { class: 'code' }, showCode(code)), h('div', { class: 'stack', style: 'margin-bottom:14px' }, copy, btn('Annuler l\'invitation', async () => {
         try { await cancelGame(code, mine.token); } catch (e) { if (e.gone) link.check(); else prof.say(e.message, { kind: 'warn' }); return; } // refusé : le copain vient sans doute d'arriver
-        link.close(); dropGame(code); go('friends', true);
+        link.close(); dropGame(code); go.up('friends');
       })));
     }
     prof.say(linked ? [`Tu as les ${s.color === 'w' ? 'blancs' : 'noirs'}. Quand ton copain aura tapé le code, je te demanderai si c\'est bien lui.`, 'Il marche une seule fois, pendant 24 heures.'] : 'Pas de connexion. Je réessaie tout seul…', { kind: linked ? '' : 'warn' });
@@ -212,7 +212,7 @@ export function friendScreen(root, _, go, code) {
       playing && !s.draw && ['Proposer la nulle', () => link.act('draw')],
       playing && ['Abandonner', () => sheet('Abandonner la partie ?', [['Continuer à jouer', null, 'go'], ['Abandonner', () => { if (!link.act('resign')) prof.say('Pas de connexion : réessaie quand elle sera revenue.', { kind: 'warn' }); }]], [`${s.foe} gagnera la partie.`])],
       s?.foe && (s.ok || !s.host) && ['Quitter la partie', askQuit],
-      ['Mes parties', () => go('friends', true)], ['Fermer'],
+      ['Mes parties', () => go.up('friends')], ['Fermer'],
     ].filter(Boolean));
   }
   return () => { clearTimeout(slow); link.close(); };

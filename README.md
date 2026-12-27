@@ -11,6 +11,11 @@ Cette page permet à chacun de lire le code du jeu, c'est-à-dire de voir exacte
 - Résoudre trois positions par jour et revoir ses erreurs.
 - Jouer à distance avec un copain, grâce à un code d'invitation.
 
+## Faites-en votre jeu !
+Il manque quelque chose ? Ajoutez-le ! Le code est ouvert à tous : prenez-le, changez-le, avec ou sans IA, seul ou avec un parent. Le [mode d'emploi illustré](MODE-D-EMPLOI.md) guide les débutants pas à pas : changer les couleurs, ajouter un mot, inventer un défi, puis mettre sa version sur un téléphone. Un [deuxième guide](MODE-D-EMPLOI-SERVEUR.md) montre comment créer son propre serveur pour jouer à distance.
+
+Ne désinstallez pas le jeu d'origine pour installer le vôtre : la progression serait effacée. Le mode d'emploi montre comment garder les deux côte à côte.
+
 ## Pour les parents
 **Ce que le jeu demande.** Une seule autorisation Android : Internet, pour jouer à distance. Il ne demande ni le nom, ni l'adresse mail, ni la position, ni les photos, ni les contacts.
 
@@ -49,10 +54,11 @@ Capacitor, Vite et JavaScript, avec le moteur Stockfish. Tout marche hors ligne,
 - `src/backup*.js`, `BackupPlugin.java` : sauvegarde de la progression dans un fichier, et restauration. Les clés des parties à distance n'y sont pas.
 - `src/music.js` : musiques
 - `src/online*.js`, `serveur/` : jeu à distance
+- `src/yours.js` : page « Faites-en votre jeu »
 - `android/` : projet Android
 
 ### Construire
-Il faut Node.js et le SDK Android.
+Il faut Node.js 24 ou plus récent et le SDK Android.
 1. `npm ci`
 2. Facultatif, pour jouer à distance : mettre en ligne son propre serveur (voir [serveur/README.md](serveur/README.md)), puis copier `.env.example` en `.env.production` avec son adresse
 3. `npx vite build`, puis `npx cap sync android`

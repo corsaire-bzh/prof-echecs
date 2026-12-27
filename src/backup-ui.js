@@ -9,9 +9,11 @@ const content = (games, lessons) => `${plural(games, 'partie')} et ${plural(less
 
 export function backupRows() {
   const note = h('p', { class: 'soft', 'aria-live': 'polite' });
+  // Sous les boutons, donc souvent hors de l'écran : on y amène le joueur.
+  const say = (text) => { note.textContent = text; note.scrollIntoView({ block: 'center' }); };
   const save = async () => {
-    try { if (await saveFile(fileName(), exportText(localStorage))) note.textContent = 'Progression sauvegardée. Garde ce fichier en lieu sûr, par exemple sur Google Drive.'; }
-    catch (e) { console.error(e); note.textContent = 'La sauvegarde n\'a pas pu être enregistrée. Essaie un autre dossier.'; }
+    try { if (await saveFile(fileName(), exportText(localStorage))) say('Progression sauvegardée. Garde ce fichier en lieu sûr, par exemple sur Google Drive.'); }
+    catch (e) { console.error(e); say('La sauvegarde n\'a pas pu être enregistrée. Essaie un autre dossier.'); }
   };
   const load = async () => {
     const file = await pickFile();
@@ -22,10 +24,10 @@ export function backupRows() {
         ['Annuler', null, 'go'],
         ['Remplacer', () => {
           try { restore(localStorage, backup); location.reload(); }
-          catch (e) { console.error(e); note.textContent = 'La restauration a échoué. Ta progression actuelle n\'a pas changé.'; }
+          catch (e) { console.error(e); say('La restauration a échoué. Ta progression actuelle n\'a pas changé.'); }
         }],
       ], [`Le fichier du ${day(backup.date)} contient ${content(backup.games, backup.lessons)}.`, `Il remplacera ta progression actuelle : ${content(store.history.length, store.lessons.length)}.`]);
-    } catch (e) { note.textContent = e.message; }
+    } catch (e) { say(e.message); }
   };
   return [h('div', { class: 'stack', style: 'margin-top:10px' },
     h('button', { class: 'row', onclick: save }, h('span', {}, 'Sauvegarder ma progression', h('small', {}, 'Dans un fichier, à garder ou à passer sur un autre téléphone')), h('em', {}, 'Sauver')),
