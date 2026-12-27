@@ -178,12 +178,14 @@ Cette étape est plus longue et se fait avec un parent.
 
 **Construis-le.**
 1. Installe [Android Studio](https://developer.android.com/studio), gratuit, avec les choix proposés. Il prend plusieurs gigaoctets.
-2. Dans la fenêtre noire, arrête le jeu avec Ctrl + C, puis tape ces deux ordres. Refais-les après chaque modification.
+2. Dans la fenêtre noire, arrête le jeu avec Ctrl + C. Si elle demande `Terminer le programme de commandes (O/N) ?`, tape `O`, puis Entrée. Tape ensuite ces deux ordres. Refais-les après chaque modification.
 
    ```
    npx vite build
    npx cap sync android
    ```
+
+   Pour les parents : Capacitor, l'outil utilisé ici, annonce qu'il envoie des statistiques d'utilisation anonymes. `npx cap telemetry off` les arrête.
 
 3. Dans Android Studio, choisis **Open** et ouvre le dossier `android`. Attends la fin de la préparation.
 4. Sur le téléphone, active le [débogage USB](https://developer.android.com/studio/debug/dev-options), branche-le à l'ordinateur et accepte la demande qui s'affiche.
@@ -199,7 +201,9 @@ Pense à désactiver le débogage USB quand tu as fini.
 |---|---|
 | `npm` n'est pas reconnu | Ferme la fenêtre noire et rouvre-la. Sinon, réinstalle Node.js. |
 | `npm ci` parle de `package.json` ou de `package-lock.json` | La fenêtre noire n'est pas dans le bon dossier : refais le point 2 de l'étape 3, avec celui où tu vois `package.json`. |
-| Le jeu est tout vide | Il manque sans doute une virgule, un guillemet ou un crochet. Annule avec Ctrl + Z dans le Bloc-notes, puis enregistre. |
+| `Found another Vite dev process` | Le jeu est déjà lancé : utilise l'autre fenêtre noire, ou ferme-la et recommence. |
+| Un cadre rouge en anglais | Il manque sans doute un guillemet, une virgule ou un crochet. Le cadre t'aide : `main.js:77` veut dire « fichier main.js, ligne 77 ». Corrige, puis enregistre. |
+| « Cet écran n'a pas pu s'ouvrir » | Il y a une erreur dans ta dernière modification, souvent une virgule oubliée. Annule avec Ctrl + Z dans le Bloc-notes, puis enregistre. |
 | Rien ne change | Vérifie que tu as enregistré, puis recharge la page avec F5. |
 | Tout est cassé | Reprends le fichier d'origine dans le ZIP. |
 

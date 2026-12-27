@@ -33,9 +33,11 @@ Il te faut deux fenêtres noires : une pour le serveur, une pour le jeu.
    npm run dev
    ```
 
-4. Attends la ligne `Ready on http://localhost:8788`, puis laisse cette fenêtre ouverte.
+   Des avertissements en anglais peuvent s'afficher, par exemple sur des « install scripts » ou sur un outil nommé `cf`. C'est normal : n'installe rien de plus.
 
-**Deuxième fenêtre, le jeu.**
+4. Attends la ligne qui commence par `Ready on` et se termine par `8788`, puis laisse cette fenêtre ouverte.
+
+**Deuxième fenêtre, le jeu.** Si le jeu est déjà lancé dans une autre fenêtre noire, ferme-la d'abord.
 1. Ouvre une autre fenêtre noire de la même façon, mais fais glisser cette fois le dossier du jeu, celui où tu vois `index.html` et `src`.
 2. Crée le fichier qui donne au jeu l'adresse du serveur :
 
@@ -84,7 +86,7 @@ Il n'y a pas besoin d'acheter un nom de domaine : si on vous le propose, passez 
 
 ## 3. Relie l'ordinateur au compte (un parent)
 
-1. Dans la fenêtre noire du serveur, arrêtez-le avec Ctrl + C, puis tapez :
+1. Dans la fenêtre noire du serveur, arrêtez-le avec Ctrl + C. Si elle demande `Terminer le programme de commandes (O/N) ?`, tapez `O`, puis Entrée. Tapez ensuite :
 
    ```
    npx wrangler login
@@ -119,7 +121,7 @@ Il n'y a pas besoin d'acheter un nom de domaine : si on vous le propose, passez 
 
 ## 5. Donne l'adresse au jeu
 
-1. Dans la fenêtre du jeu, arrête-le avec Ctrl + C, puis tape :
+1. Dans la fenêtre du jeu, arrête-le avec Ctrl + C (et `O`, puis Entrée, si elle le demande). Tape ensuite :
 
    ```
    copy .env.example .env.production
