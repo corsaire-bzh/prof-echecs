@@ -1,0 +1,19 @@
+{
+  "name": "prof-echecs",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Le serveur ne tient aucun journal. Cloudflare, qui l'héberge, traite les connexions selon ses propres règles.
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "PARTIES", "class_name": "Partie" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Partie"] }],
+  // Par adresse IP et par minute. ESSAIS concerne les codes d'invitation.
+  "ratelimits": [
+    { "name": "CREATIONS", "namespace_id": "7101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "ESSAIS", "namespace_id": "7102", "simple": { "limit": 20, "period": 60 } },
+    { "name": "ACCES", "namespace_id": "7103", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // L'appli Android (Capacitor) se présente comme https://localhost.
+  "vars": { "ORIGINES": "https://localhost", "EUROPE": "oui" }
+}

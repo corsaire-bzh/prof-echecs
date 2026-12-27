@@ -1,0 +1,66 @@
+# Prof d'échecs
+
+Un jeu d'échecs pour téléphone Android, en français, avec un professeur qui explique. Il est fait pour les débutants.
+C'est un projet familial : gratuit, sans publicité, sans achat et sans compte à créer.
+
+Cette page permet à chacun de lire le code du jeu, c'est-à-dire de voir exactement ce qu'il fait.
+
+## Ce qu'on peut faire
+- Jouer contre le professeur, avec plusieurs niveaux. Il prévient en cas de grosse erreur, donne des indices et permet de reprendre un coup.
+- Suivre 92 leçons : règles, ouvertures, milieu de partie, finales, et des parties inspirées de la série « Le Jeu de la dame ».
+- Résoudre trois positions par jour et revoir ses erreurs.
+- Jouer à distance avec un copain, grâce à un code d'invitation.
+
+## Pour les parents
+**Ce que le jeu demande.** Une seule autorisation Android : Internet, pour jouer à distance. Il ne demande ni le nom, ni l'adresse mail, ni la position, ni les photos, ni les contacts.
+
+**Ce qui reste sur le téléphone.** La progression et les parties. Si la sauvegarde d'Android est activée sur le téléphone, Android peut en garder une copie dans le compte Google.
+
+**Jouer à distance.**
+- On ne rejoint une partie qu'avec un code, qui marche une seule fois et pendant 24 heures. Celui qui invite doit ensuite accepter l'autre joueur.
+- Il n'y a pas de messagerie et pas de liste de joueurs. Le pseudo se choisit dans une liste, par exemple « Tour majestueuse » : on ne peut pas en écrire un autre.
+- Le serveur garde le pseudo, les coups, les dates et une empreinte technique qui protège la partie. Une partie est effacée après 7 jours sans coup.
+- Le serveur est chez Cloudflare, avec les données des parties dans l'Union européenne. Il se sert de l'adresse Internet pour bloquer les abus et ne tient pas de journal. Cloudflare traite les connexions selon ses propres règles.
+
+**Où le vérifier dans le code.**
+- L'autorisation demandée : [AndroidManifest.xml](android/app/src/main/AndroidManifest.xml)
+- Les adresses que le jeu peut contacter : [vite.config.js](vite.config.js)
+- Ce que le jeu envoie au serveur : [src/online.js](src/online.js)
+- La liste des pseudos : [serveur/src/commun.js](serveur/src/commun.js)
+- Ce que le serveur garde : [serveur/README.md](serveur/README.md) et [serveur/src/index.js](serveur/src/index.js)
+
+## Licence
+Le code du jeu est libre, sous licence [GNU GPL version 3](LICENSE) ou toute version ultérieure : on peut le lire, l'utiliser, le modifier et le partager, à condition de garder la même licence et de donner le code source. Il est fourni sans garantie.
+
+Le jeu utilise aussi le travail d'autres personnes, avec leurs propres licences : voir [LICENCES-TIERCES.md](LICENCES-TIERCES.md).
+
+---
+
+## Pour les développeurs
+Capacitor, Vite et JavaScript, avec le moteur Stockfish. Tout marche hors ligne, sauf « Jouer à distance ».
+
+### Contenu
+- `src/game.js` : parties, niveaux, mode « Dame cachée »
+- `src/play.js`, `src/coach.js`, `src/analysis.js` : écran de jeu, conseils, analyse
+- `src/lessons.js` : assemble les leçons (`special`, `openings*`, `middlegame`, `endgames`, `challenges`, `queens-gambit`, `drills`)
+- `src/review.js` : révision des erreurs
+- `src/daily*.js` : défi du jour
+- `src/progress.js` : niveau conseillé
+- `src/backup*.js`, `BackupPlugin.java` : sauvegarde de la progression dans un fichier, et restauration. Les clés des parties à distance n'y sont pas.
+- `src/music.js` : musiques
+- `src/online*.js`, `serveur/` : jeu à distance
+- `android/` : projet Android
+
+### Construire
+Il faut Node.js et le SDK Android.
+1. `npm ci`
+2. Facultatif, pour jouer à distance : mettre en ligne son propre serveur (voir [serveur/README.md](serveur/README.md)), puis copier `.env.example` en `.env.production` avec son adresse
+3. `npx vite build`, puis `npx cap sync android`
+4. Dans `android/` : `./gradlew assembleRelease` (`gradlew.bat` sous Windows)
+
+L'APK est signé avec la clé de debug de l'ordinateur qui le construit. Il ne peut donc pas mettre à jour une version construite ailleurs : Android demanderait de désinstaller d'abord le jeu, ce qui efface la progression.
+
+### Tester
+- `npm test` : le jeu. Stockfish contrôle les leçons, cela prend plusieurs minutes.
+- `cd serveur && npm ci && npm test` : le serveur, en local.
+- `test/phone-run.mjs` pilote une version de debug sur un téléphone branché. **Avec `--reset`, il efface la progression du téléphone.**

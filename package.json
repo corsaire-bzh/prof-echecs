@@ -1,0 +1,24 @@
+{
+  "name": "prof-echecs",
+  "version": "1.0.0",
+  "description": "Jeu d'échecs Android avec un professeur, en français, pour débutants",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "vite build",
+    "sync": "vite build && cap sync android"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "chess.js": "^1.4.0",
+    "stockfish": "^19.0.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

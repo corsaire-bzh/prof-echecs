@@ -1,0 +1,12 @@
+{
+  "name": "prof-echecs-serveur",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8788 --var EUROPE:non --var ORIGINES:http://localhost:5173",
+    "test": "node --test test/regles.test.js test/stockage.test.js test/accord.test.js test/serveur.test.js",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": { "chess.js": "^1.4.0" },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}

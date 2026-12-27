@@ -1,0 +1,28 @@
+# Dépendances et fichiers construits
+node_modules/
+dist/
+build/
+.gradle/
+.wrangler/
+*.apk
+*.aab
+*.log
+
+# Réglages propres à un ordinateur, clés de signature, secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+local.properties
+*.keystore
+*.jks
+*.p12
+*.pem
+
+# Copies de travail, captures et sauvegardes de progression
+sauvegardes/
+copies/
+copies-avant-modif/
+captures/
+*.wav
+prof-echecs*.json

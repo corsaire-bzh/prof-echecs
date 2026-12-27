@@ -1,0 +1,1 @@
+{ "appId": "com.profechecs.app", "appName": "Prof d'échecs", "webDir": "dist", "backgroundColor": "#1f2421", "plugins": { "SystemBars": { "style": "DARK" } } }

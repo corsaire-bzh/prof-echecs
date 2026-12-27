@@ -1,0 +1,43 @@
+// Accepter, refuser, quitter : sur un vrai serveur local.
+import assert from 'node:assert/strict';
+import { before, test } from 'node:test';
+import { cancelGame, createGame, joinGame, newToken, quitGame, readGame } from '../../src/online.js';
+import { LEO, MAX, TOM, open, pair, play, serve, until } from './outils.js';
+
+let url;
+before(async () => { ({ url } = await serve()); });
+const gone = (p) => assert.rejects(p, (e) => e.gone === true);
+async function invited() {
+  const ta = newToken(), tb = newToken(), { code } = await createGame(LEO, 'w', ta, url), a = open(code, ta, url);
+  await until('ouverte', () => a.state); await joinGame(code, TOM, tb, url); const b = open(code, tb, url);
+  await until('demande vue', () => a.state.foe === TOM && b.state); return { a, b, code, ta, tb };
+}
+test('sans accord, aucun coup ; l\'invité ne peut ni s\'accepter ni annuler', async () => {
+  const { a, b, code, tb } = await invited();
+  assert.deepEqual([a.state.ok, a.state.host, b.state.ok, b.state.host], [false, true, false, false]);
+  a.move('e2e4'); await until('refus', () => a.refusals.includes('attente')); b.act('accept'); await until('refus', () => b.refusals.includes('attente'));
+  assert.equal((await readGame(code, tb, url)).ok, false); await gone(cancelGame(code, tb, url)); await gone(joinGame(code, MAX, newToken(), url));
+  a.act('accept'); await until('acceptée', () => b.state.ok); await play(a, b, 'e2e4'); await gone(cancelGame(code, a.token, url));
+});
+test('refuser efface la partie et le code', async () => {
+  const { b, code, ta, tb } = await invited(); await cancelGame(code, ta, url);
+  await until('invité prévenu', () => b.gone === 'finie'); assert.equal(b.state.ok, false);
+  await gone(readGame(code, tb, url)); await gone(joinGame(code, MAX, newToken(), url));
+});
+test('l\'invité qui repart avant la réponse efface l\'invitation', async () => {
+  const { a, code, tb } = await invited(); assert.equal(await quitGame(code, tb, url), null); await until('prévenu', () => a.gone === 'finie');
+});
+test('quitter une partie en cours, puis à deux', async () => {
+  const { a, b, code, ta, tb } = await pair(url); await play(a, b, 'e2e4'); await play(b, a, 'e7e5');
+  const last = await quitGame(code, ta, url); assert.deepEqual(last.result, { winner: 'b', why: 'abandon' }); assert.deepEqual(last.moves, ['e2e4', 'e7e5']);
+  await until('départ vu', () => b.state.foeLeft); assert.deepEqual(b.state.result, last.result); assert.equal(b.state.foeOnline, false);
+  await gone(readGame(code, ta, url)); await until('clé refusée', () => a.gone === 'finie'); assert.equal(await quitGame(code, ta, url), null, 'une seconde demande ne gêne pas');
+  b.act('again'); await until('pas de revanche', () => b.refusals.includes('parti')); await gone(joinGame(code, MAX, newToken(), url));
+  await quitGame(code, tb, url); await gone(readGame(code, tb, url));
+});
+test('nulle et revanche répétées : la partie n\'est pas prolongée', async () => {
+  const { a, b, code, ta } = await pair(url), end = async () => (await readGame(code, ta, url)).expires;
+  const start = await end(); a.act('draw'); a.act('draw'); await until('proposée', () => b.state.draw === 'w'); assert.equal(await end(), start);
+  b.act('resign'); await until('finie', () => a.state.result); const over = await end(); assert.ok(over > start);
+  for (let i = 0; i < 5; i++) a.act('again'); await until('revanche', () => b.state.again === 'w'); assert.equal(await end(), over);
+});
