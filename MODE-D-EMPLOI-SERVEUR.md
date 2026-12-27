@@ -24,8 +24,8 @@ Fais d'abord les étapes 1 à 3 du [mode d'emploi du jeu](MODE-D-EMPLOI.md) : tu
 Il te faut deux fenêtres noires : une pour le serveur, une pour le jeu.
 
 **Première fenêtre, le serveur.**
-1. Ouvre le dossier `serveur`, à l'intérieur du dossier du jeu.
-2. Clique dans la barre d'adresse, tape `cmd` et appuie sur Entrée.
+1. Appuie en même temps sur la touche **Windows** et sur **R**, tape `cmd`, puis Entrée. La fenêtre noire s'ouvre.
+2. Tape `cd /d` puis un espace, sans appuyer sur Entrée. Fais glisser le dossier `serveur`, qui est dans le dossier du jeu, jusque dans la fenêtre noire. Clique dans la fenêtre noire et appuie sur Entrée.
 3. Tape ces deux ordres, l'un après l'autre. Le premier ne se fait qu'une fois.
 
    ```
@@ -36,7 +36,7 @@ Il te faut deux fenêtres noires : une pour le serveur, une pour le jeu.
 4. Attends la ligne `Ready on http://localhost:8788`, puis laisse cette fenêtre ouverte.
 
 **Deuxième fenêtre, le jeu.**
-1. Ouvre le dossier du jeu, celui où tu vois `package.json` et `src`, puis tape encore `cmd` dans la barre d'adresse.
+1. Ouvre une autre fenêtre noire de la même façon, mais fais glisser cette fois le dossier du jeu, celui où tu vois `index.html` et `src`.
 2. Crée le fichier qui donne au jeu l'adresse du serveur :
 
    ```
@@ -84,7 +84,7 @@ Il n'y a pas besoin d'acheter un nom de domaine : si on vous le propose, passez 
 
 ## 3. Relie l'ordinateur au compte (un parent)
 
-1. Dans la fenêtre du serveur, arrêtez-le avec Ctrl + C, puis tapez :
+1. Dans la fenêtre noire du serveur, arrêtez-le avec Ctrl + C, puis tapez :
 
    ```
    npx wrangler login
@@ -95,7 +95,7 @@ Il n'y a pas besoin d'acheter un nom de domaine : si on vous le propose, passez 
 
 ## 4. Mets le serveur en ligne
 
-1. Toujours dans le dossier `serveur`, tape :
+1. Toujours dans la fenêtre noire du serveur, tape :
 
    ```
    npm run deploy
@@ -153,7 +153,7 @@ Avant de donner ta version à des copains, parles-en à leurs parents : montre-l
 
 ## Arrêter le serveur
 
-Tu ne t'en sers plus ? Avec un parent, tape ceci dans le dossier `serveur` :
+Tu ne t'en sers plus ? Avec un parent, ouvre une fenêtre noire dans le dossier `serveur`, comme à l'étape 1, et tape :
 
 ```
 npx wrangler delete

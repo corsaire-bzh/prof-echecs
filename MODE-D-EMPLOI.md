@@ -43,8 +43,11 @@ Node.js est le programme gratuit qui fait tourner le jeu sur l'ordinateur. Deman
 
 ## 3. Lance le jeu sur l'ordinateur
 
-1. Ouvre le dossier où se trouve `package.json`.
-2. Clique dans la barre d'adresse, en haut de la fenêtre. Efface ce qui est écrit, tape `cmd`, puis appuie sur Entrée. Une fenêtre noire s'ouvre : c'est là qu'on donne des ordres à l'ordinateur.
+1. Appuie en même temps sur la touche **Windows** et sur **R**. Une petite fenêtre s'ouvre : tape `cmd`, puis Entrée. Une fenêtre noire apparaît : c'est là qu'on donne des ordres à l'ordinateur.
+2. Il faut maintenant l'emmener dans le dossier du jeu, celui où tu vois `package.json` :
+   - tape `cd /d` puis un espace, **sans** appuyer sur Entrée ;
+   - avec la souris, fais glisser le dossier du jeu dans la fenêtre noire : son adresse s'écrit toute seule ;
+   - clique dans la fenêtre noire et appuie sur Entrée. Le début de la ligne montre maintenant le dossier du jeu.
 3. Tape cet ordre, puis Entrée, et attends la fin. Il télécharge les outils du jeu. On ne le fait qu'une fois.
 
    ```
@@ -63,7 +66,7 @@ Node.js est le programme gratuit qui fait tourner le jeu sur l'ordinateur. Deman
 
 <img src="mode-d-emploi/ordinateur.png" width="700" alt="Le jeu ouvert dans le navigateur de l'ordinateur">
 
-Cette adresse ne marche que sur ton ordinateur : personne d'autre ne voit ton jeu. Laisse la fenêtre noire ouverte pendant que tu travailles. La prochaine fois, seul `npx vite` sera nécessaire.
+Cette adresse ne marche que sur ton ordinateur : personne d'autre ne voit ton jeu. Laisse la fenêtre noire ouverte pendant que tu travailles. La prochaine fois, refais les points 1 et 2, puis tape seulement `npx vite`.
 
 « Jouer à distance » n'apparaît pas dans ta version, car il lui faut son propre serveur. Tout le reste marche. Pour l'ajouter plus tard, suis le [mode d'emploi du serveur](MODE-D-EMPLOI-SERVEUR.md).
 
@@ -195,7 +198,7 @@ Pense à désactiver le débogage USB quand tu as fini.
 | Ce que tu vois | Ce que tu peux faire |
 |---|---|
 | `npm` n'est pas reconnu | Ferme la fenêtre noire et rouvre-la. Sinon, réinstalle Node.js. |
-| `npm ci` parle de `package.json` ou de `package-lock.json` | Tu n'es pas dans le bon dossier : va dans celui où tu vois `package.json`. |
+| `npm ci` parle de `package.json` ou de `package-lock.json` | La fenêtre noire n'est pas dans le bon dossier : refais le point 2 de l'étape 3, avec celui où tu vois `package.json`. |
 | Le jeu est tout vide | Il manque sans doute une virgule, un guillemet ou un crochet. Annule avec Ctrl + Z dans le Bloc-notes, puis enregistre. |
 | Rien ne change | Vérifie que tu as enregistré, puis recharge la page avec F5. |
 | Tout est cassé | Reprends le fichier d'origine dans le ZIP. |
