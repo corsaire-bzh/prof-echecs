@@ -10,7 +10,8 @@ const PING = 20000, SILENCE = 8000, WAITS = [500, 1000, 2000, 4000, 8000, 15000]
 export const newToken = () => [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 // Erreur dont le message peut être montré au joueur. `gone` : la partie n'existe pas ou plus.
-export class OnlineError extends Error { constructor(text, gone = false) { super(text); this.gone = gone; } }
+// `now` : l'état actuel de la partie, quand le serveur n'a rien fait parce qu'elle avait changé.
+export class OnlineError extends Error { constructor(text, gone = false, now = null) { super(text); this.gone = gone; this.now = now; } }
 // Rien de ce que répond le serveur n'est gardé ni affiché sans avoir été vérifié.
 export const WHY = ['mat', 'pat', 'materiel', 'repetition', 'cinquante', 'longue', 'accord', 'abandon'];
 const COLORS = ['w', 'b'];
@@ -38,6 +39,7 @@ async function post(path, data, server) {
   try { r = await fetch(`${server}/parties${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(12000) }); }
   catch { throw new OnlineError('Pas de réponse du serveur. Vérifie ta connexion Internet, puis réessaie.'); }
   if (r.ok) { try { return await r.json(); } catch { need(false); } }
+  if (r.status === 409) { let now; try { now = await r.json(); } catch { need(false); } throw new OnlineError('La partie vient de changer.', false, checkState(now)); }
   if (r.status === 404) throw new OnlineError('Cette partie n\'existe pas ou n\'est plus disponible.', true);
   if (r.status === 429) throw new OnlineError('Trop d\'essais d\'un coup. Attends une minute, puis réessaie.');
   throw new OnlineError('Le serveur a un souci. Réessaie dans un moment.');
@@ -47,10 +49,22 @@ export const joinGame = async (code, name, token, server = SERVER) => checkState
 export const readGame = async (code, token, server = SERVER) => checkState(await post(`/${code}/etat`, { token }, server));
 export const cancelGame = (code, token, server = SERVER) => post(`/${code}/annuler`, { token }, server);
 // Quitte pour de bon. Renvoie le dernier état, ou null s'il n'y a rien à garder ou si la partie n'existait déjà plus.
+// `seen` : ce que le joueur voyait en décidant. Le serveur refuse si ce n'est plus vrai ; un serveur plus ancien n'en tient pas compte.
+const sendQuit = async (code, token, server, seen) => { const v = await post(`/${code}/quitter`, { token, ...(seen && { vu: seen }) }, server); return OBJECT(v) && !Object.keys(v).length ? null : checkState(v); };
 export async function quitGame(code, token, server = SERVER) {
-  try { const v = await post(`/${code}/quitter`, { token }, server); return OBJECT(v) && !Object.keys(v).length ? null : checkState(v); }
-  catch (e) { if (e.gone) return null; throw e; }
+  try { return await sendQuit(code, token, server); } catch (e) { if (e.gone) return null; throw e; }
 }
+// Refus, annulation ou départ : { left: true, last } si c'est fait, { left: false, state } si la partie existe encore.
+// Un 404 ne suffit pas pour jeter la clé : c'est aussi la réponse à un refus arrivé après l'accord.
+const depart = (send) => async (code, token, server = SERVER, seen) => {
+  try { return { left: true, last: await send(code, token, server, seen) }; } catch (e) { if (e.now) return { left: false, state: e.now }; if (!e.gone) throw e; }
+  try { return { left: false, state: await readGame(code, token, server) }; } catch (e) { if (e.gone) return { left: true, last: null }; throw e; }
+};
+export const tryCancel = depart(async (code, token, server) => { await cancelGame(code, token, server); return null; });
+export const tryQuit = depart(sendQuit);
+// Ce que je perds en quittant dépend de l'accord, du numéro de la partie et du résultat.
+export const seenOf = (s) => ({ n: s.n, ok: s.ok, over: !!s.result });
+export const stake = (s) => (s ? JSON.stringify(seenOf(s)) : '');
 
 // Connexion en direct à une partie. Après une coupure, elle se rouvre seule et renvoie le coup resté en route.
 //   onState(state) : nouvel état du serveur ; onLink(ok) : connecté ou non ; onGone(ailleurs) : la partie n'existe plus, ou est ouverte sur un autre appareil.
@@ -84,12 +98,18 @@ export class Link {
     let refused, state;
     // Message illisible : on coupe, puis on réessaie de moins en moins souvent, comme après une panne.
     try { const v = JSON.parse(data); state = checkState(v); refused = typeof v.refused === 'string' ? v.refused : undefined; } catch (e) { console.warn('Réponse refusée', e); this.lost(); return; }
-    const p = this.pending, first = !this.ready;
-    if (p && (refused || p.n !== state.n || state.moves.length > p.ply)) this.pending = null;
-    this.state = state; this.ready = true; this.tries = 0;
+    const first = !this.ready;
+    this.adopt(state, refused); this.ready = true; this.tries = 0;
     if (first) { this.onLink(true); if (this.pending) this.send(this.pending); }
     this.onState(state, refused);
   }
+  adopt(state, refused) {
+    const p = this.pending;
+    if (p && (refused || p.n !== state.n || state.moves.length > p.ply)) this.pending = null;
+    this.state = state;
+  }
+  // Un état lu à part contredit la connexion en direct : on repart de lui, sur une connexion neuve.
+  reopen(state) { if (this.closed) return; this.adopt(state); this.tries = 0; this.drop(); this.open(); }
   check(ms = SILENCE) {
     if (this.closed) return;
     if (this.ready && this.ws.readyState === WebSocket.OPEN) { this.ws.send('ping'); this.expect(ms); }

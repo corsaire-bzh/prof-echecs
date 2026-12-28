@@ -15,7 +15,7 @@ const ignore = (e) => { if (!(e instanceof Cancelled)) throw e; };
 export const LESSON_PHASES = { bases: 'Les bases', entrainement: 'Entraînement : les bons réflexes', ouverture: 'Ouverture : principes et pièges', blancs: 'Ouverture : avec les blancs', noirs: 'Ouverture : avec les noirs', milieu: 'Milieu de jeu : les combinaisons', plans: 'Milieu de jeu : les plans', finale: 'Finale', defis: 'Défis', beth: 'Série : Le Jeu de la dame', blancs2: 'Explorer : ouvertures avec les blancs', noirs2: 'Explorer : ouvertures avec les noirs' };
 export const nextLesson = () => LESSONS.find((l) => !store.lessons.includes(l.id));
 // « Étape 3 / 6 » si la leçon a été quittée en cours de route, sinon rien.
-const resumeAt = (l) => Math.max(0, stepAt(l.steps, store.steps[l.id]));
+const resumeAt = (l, all = store.readSteps()) => Math.max(0, stepAt(l.steps, all[l.id]));
 export const progressOf = (l) => { const i = resumeAt(l); return i ? `Étape ${i + 1} / ${l.steps.length}` : ''; };
 
 export function lessonsScreen(root, _, go) {
@@ -28,18 +28,27 @@ export function lessonsScreen(root, _, go) {
 export function lessonScreen(root, getEngine, go, id) {
   const lesson = lessonOf(id);
   if (!lesson) return go('');
-  const told = new Set();
-  return player(root, getEngine, { title: lesson.title, steps: lesson.steps, start: resumeAt(lesson),
-    onStep: (i, step) => store.saveStep(id, i ? { i, key: stepKey(step) } : null),
+  // Étapes illisibles : la leçon s'ouvre au début, et l'étape enregistrée ne change que si on la dépasse.
+  const told = new Set(), known = store.readSteps(null);
+  return player(root, getEngine, { title: lesson.title, steps: lesson.steps, start: resumeAt(lesson, known || {}),
+    onStep: (i, step) => {
+      const now = known || store.readSteps(null);
+      if (now && (known || i > resumeAt(lesson, now))) store.saveStep(id, i ? { i, key: stepKey(step) } : null);
+    },
     onResult: (ok, step) => {
       if (ok) return null;
-      store.reviews = miss(store.reviews, id, step);
+      store.changeReviews((list) => miss(list, id, step));
       if (told.has(step)) return null;
       told.add(step);
       return 'Je te reproposerai cet exercice demain dans « Revois tes erreurs ».';
     },
-    onEnd: (prof) => {
-      store.finishLesson(id); store.saveStep(id, null);
+    onEnd: function end(prof) {
+      // Pas enregistrée (mémoire pleine, par exemple) : l'étape reste, pour ne pas refaire toute la leçon.
+      if (!store.finishLesson(id)) {
+        prof.say(['Bravo, tu es arrivé au bout ! Mais le téléphone n\'a pas réussi à noter que la leçon est finie.', 'Touche « Réessayer ». Si ça ne marche pas, demande à un adulte. Tu pourras reprendre ici la prochaine fois.'], { kind: 'warn', actions: [['Réessayer', () => end(prof)], ['Toutes les leçons', () => go('lessons', true)]] });
+        return;
+      }
+      store.saveStep(id, null);
       const n = nextLesson();
       prof.say('Leçon terminée, bravo !', { kind: 'good', actions: [n && [`Suivante : ${n.title}`, () => go(`lesson/${n.id}`, true)], ['Toutes les leçons', () => go('lessons', true)]].filter(Boolean) });
     } });
@@ -186,7 +195,7 @@ const playable = (list) => list.filter((x) => !x.lesson || stepOf(x));
 export const reviewsDue = () => { const list = playable(collect(store.reviews, store.history)); return { due: dueNow(list).length, learned: learned(list), total: list.length }; };
 
 export function reviewScreen(root, getEngine, go) {
-  store.reviews = collect(store.reviews, store.history);
+  store.changeReviews((list) => collect(list, store.history));
   const session = dueNow(playable(store.reviews)).slice(0, SESSION);
   let k = 0, found = 0, leave = null;
   const show = () => {
@@ -195,7 +204,7 @@ export function reviewScreen(root, getEngine, go) {
     const x = session[k], { m, color, date: when, wins } = x, title = 'Revois tes erreurs', count = `${k + 1} / ${session.length}`, final = k + 1 === session.length;
     const next = () => { k++; show(); };
     const result = (ok) => {
-      store.reviews = grade(store.reviews, keyOf(x), ok);
+      store.changeReviews((list) => grade(list, keyOf(x), ok));
       if (!ok) return 'Je te la reproposerai demain.';
       found++;
       return wins + 1 >= LEARNED ? 'Trois fois réussie : cette erreur est corrigée !' : `Réussie ${wins + 1} fois sur ${LEARNED}. Elle reviendra dans quelques jours.`;

@@ -11,7 +11,8 @@ const LEO = 'Dame du gambit', TOM = 'Tour majestueuse', A = 'a'.repeat(64), B = 
 async function table() {
   const kept = new Map(), t = { fail: null, writes: 0, kept };
   const storage = {
-    get: async (k) => structuredClone(kept.get(k)), deleteAlarm: async () => {}, deleteAll: async () => kept.clear(),
+    get: async (k) => structuredClone(kept.get(k)), deleteAlarm: async () => { kept.delete('alarme'); }, // `fail` : une panne, ou plusieurs.
+    deleteAll: async () => { if ([t.fail].flat().includes('effacer')) throw new Error('disque'); kept.clear(); }, setAlarm: async (v) => { if ([t.fail].flat().includes('alarme')) throw new Error('alarme'); kept.set('alarme', v); },
     // Tout ou rien, comme la vraie transaction.
     async transaction(work) {
       const draft = new Map(kept);
@@ -48,3 +49,22 @@ test('une demande répétée n\'est pas réenregistrée', async () => {
   for (let i = 0; i < 4; i++) await t.say(t.a, { t: 'again' });
   assert.equal(t.writes, n); assert.equal(t.a.sent.at(-1).again, 'w', 'le joueur reçoit quand même une réponse');
 });
+const whole = (t) => { assert.ok(t.party.party); assert.deepEqual(t.kept.get('partie'), t.party.party, 'mémoire et stockage identiques'); assert.deepEqual([t.a.closed, t.b.closed], [null, null]); };
+const nothing = (t) => { assert.equal(t.party.party, null); assert.equal(t.kept.size, 0); };
+const asked = async () => { const t = await table(); await t.party.erase(); t.a.closed = t.b.closed = null; await t.party.create('w', LEO, A); await t.party.join(TOM, B); return t; };
+for (const [name, start, erase, open] of [['refus', asked, (t) => t.party.cancel(A)], ['départ avant l\'accord', asked, (t) => t.party.leave(B)],
+  ['départ du dernier joueur', async () => { const t = await table(); await t.party.leave(B); t.b.closed = null; return t; }, (t) => t.party.leave(A)]]) test(`effacement en échec (${name}) : la partie reste entière, l'alarme aussi, et un nouvel essai passe`, async (t0) => {
+  t0.mock.method(console, 'error', () => {});
+  for (const fail of [['effacer'], ['effacer', 'alarme']]) {
+    const t = await start(), at = t.kept.get('alarme'); assert.ok(at); t.fail = fail;
+    await assert.rejects(erase(t), /disque/); whole(t); assert.equal(t.kept.get('alarme'), at);
+    t.fail = null; assert.ok(await erase(t)); nothing(t); assert.equal(t.a.closed, 4404);
+  }
+});
+test('alarme : effacement en échec, nouvel essai programmé ; si même cela échoue, Cloudflare relance', async (t0) => {
+  t0.mock.method(console, 'error', () => {}); t0.mock.timers.enable({ apis: ['Date'], now: 1e12 }); const t = await table(); t0.mock.timers.setTime(1e12 + 8 * 24 * 3600e3);
+  t.kept.delete('alarme'); t.fail = 'effacer'; await t.party.alarm(); whole(t); assert.equal(t.kept.get('alarme'), Date.now() + 60e3); assert.equal(await t.party.state(A), null, 'expirée quand même');
+  t.kept.delete('alarme'); t.fail = ['effacer', 'alarme']; await assert.rejects(t.party.alarm(), /alarme/); whole(t);
+  t.fail = null; await t.party.alarm(); nothing(t); assert.deepEqual([t.a.closed, t.b.closed], [4404, 4404]);
+});
+test('alarme en avance : la partie reste, l\'alarme est remise', async () => { const t = await table(), at = t.kept.get('alarme'); t.kept.delete('alarme'); await t.party.alarm(); whole(t); assert.equal(t.kept.get('alarme'), at); });

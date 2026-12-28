@@ -10,11 +10,13 @@ Prof d'échecs est à toi autant qu'à nous : son code est ouvert, et tu as le d
 | 6 | Inventer ton propre défi | 15 minutes |
 | 7 | Ajouter une nouveauté avec une IA | 20 minutes |
 | 8 | Mettre ta version sur un téléphone Android | 1 heure ou plus, avec un parent |
-| Pour aller plus loin | [Créer ton serveur](MODE-D-EMPLOI-SERVEUR.md) pour jouer à distance | 1 heure, avec un parent |
+| Pour aller plus loin | [Créer ton serveur](MODE-D-EMPLOI-SERVEUR.md) pour jouer à distance | De 10 minutes à 1 heure, avec un parent |
 
 Il te faut un ordinateur. Les explications sont pour Windows ; sur Mac ou Linux, seule la façon d'ouvrir la fenêtre de commandes change.
 
-**Tu ne peux rien abîmer.** Tu travailles sur une copie. Le jeu installé sur ton téléphone ne change pas, et si tout casse, il suffit de reprendre le code de départ.
+**Tu ne peux pas abîmer le jeu.** Tu travailles sur une copie. Le jeu installé sur ton téléphone ne change pas, et si tout casse, il suffit de reprendre le code de départ.
+
+**Pour l'ordinateur, fais attention.** Tape seulement les ordres de ce guide. Si Windows demande une autorisation, ou si un avertissement n'est pas expliqué ici, arrête-toi et demande à un adulte.
 
 ## 1. Prends le code
 
@@ -68,7 +70,7 @@ Node.js est le programme gratuit qui fait tourner le jeu sur l'ordinateur. Deman
 
 Cette adresse ne marche que sur ton ordinateur : personne d'autre ne voit ton jeu. Laisse la fenêtre noire ouverte pendant que tu travailles. La prochaine fois, refais les points 1 et 2, puis tape seulement `npx vite`.
 
-« Jouer à distance » n'apparaît pas dans ta version, car il lui faut son propre serveur. Tout le reste marche. Pour l'ajouter plus tard, suis le [mode d'emploi du serveur](MODE-D-EMPLOI-SERVEUR.md).
+« Jouer à distance » n'apparaît pas dans ta version, car il lui faut son propre serveur. Tout le reste marche. Pas de panique : c'est gratuit sur Cloudflare, et le [mode d'emploi du serveur](MODE-D-EMPLOI-SERVEUR.md) t'explique tout, étape par étape, avec un parent.
 
 ## 4. Première modification : les couleurs
 
@@ -76,7 +78,7 @@ Cette adresse ne marche que sur ton ordinateur : personne d'autre ne voit ton je
 2. Appuie sur Ctrl + F et cherche `--light`. Tu trouves :
 
    ```css
-   --light:#e8e1cb;--dark:#7d9a6b
+   --light:#f5f1e3;--dark:#74a8cd
    ```
 
    `--light` est la couleur des cases claires, `--dark` celle des cases foncées.
@@ -88,7 +90,7 @@ Cette adresse ne marche que sur ton ordinateur : personne d'autre ne voit ton je
 
 4. Enregistre avec Ctrl + S, puis regarde le jeu et commence une partie.
 
-<img src="mode-d-emploi/couleurs.png" width="600" alt="L'échiquier avant, en vert, et après, en rose et violet">
+<img src="mode-d-emploi/couleurs.png" width="600" alt="L'échiquier avant, en bleu, et après, en rose et violet">
 
 Bravo, tu viens de modifier un programme ! Pour trouver d'autres couleurs, cherche « color picker » sur Internet et copie le code qui commence par `#`.
 
@@ -142,11 +144,11 @@ Les coups s'écrivent avec les lettres anglaises : `K` roi, `Q` dame, `R` tour, 
 
 ## 7. Ajoute une nouveauté avec une IA
 
-Une IA comme Claude ou ChatGPT peut écrire du code avec toi. Beaucoup de ces outils ont un âge minimum : fais cette étape avec un parent, sur son compte.
+Une IA comme Claude ou ChatGPT peut écrire du code avec toi. Beaucoup de ces outils ont un âge minimum : c'est un adulte qui utilise l'IA, avec son propre compte. Toi, tu apportes les idées et tu essaies.
 
 1. Choisis **une seule** petite idée.
-2. Donne à l'IA le fichier à changer. Si tu ne sais pas lequel, donne-lui [README.md](README.md) et demande-lui.
-3. Dis-lui précisément ce que tu veux, par exemple avec `src/main.js` :
+2. L'adulte donne à l'IA le fichier à changer, et seulement celui-là. Si vous ne savez pas lequel, donnez-lui [README.md](README.md) et demandez-lui.
+3. Dites-lui précisément ce que vous voulez, par exemple avec `src/main.js` :
 
    > Voici un fichier de mon jeu d'échecs en JavaScript. Je débute.
    > Je voudrais que l'accueil affiche une phrase d'encouragement au hasard, à la place de « Joue, comprends tes erreurs, progresse. »
@@ -154,16 +156,17 @@ Une IA comme Claude ou ChatGPT peut écrire du code avec toi. Beaucoup de ces ou
 
 4. Fais une copie du fichier avant de le changer.
 5. Applique les changements, enregistre et essaie.
-6. Si quelque chose ne marche pas, copie le message d'erreur et donne-le à l'IA.
+6. Si quelque chose ne marche pas, copie le message d'erreur. Avant de le donner à l'IA, efface le nom de ton dossier personnel : dans `C:\Users\ton-nom\prof-echecs-main`, enlève `ton-nom`.
 
 Voici un résultat possible :
 
 <img src="mode-d-emploi/ia.png" width="300" alt="L'accueil, avec une phrase d'encouragement à la place de la phrase habituelle">
 
-**Trois règles.**
+**Quatre règles.**
 - L'IA peut se tromper : essaie toujours toi-même.
 - Demande-lui « pourquoi ? » quand tu ne comprends pas. C'est comme ça qu'on apprend.
-- Ne lui donne jamais ton nom, ton adresse, ton école ni un mot de passe.
+- Ne lui donne jamais ton nom, ton adresse ni ton école.
+- Ne lui donne jamais non plus un mot de passe, une clé, un fichier dont le nom commence par `.env`, une sauvegarde de ta progression ou un code de partie.
 
 ## 8. Mets ta version sur un téléphone Android
 
@@ -188,12 +191,14 @@ Cette étape est plus longue et se fait avec un parent.
    Pour les parents : Capacitor, l'outil utilisé ici, annonce qu'il envoie des statistiques d'utilisation anonymes. `npx cap telemetry off` les arrête.
 
 3. Dans Android Studio, choisis **Open** et ouvre le dossier `android`. Attends la fin de la préparation.
-4. Sur le téléphone, active le [débogage USB](https://developer.android.com/studio/debug/dev-options), branche-le à l'ordinateur et accepte la demande qui s'affiche.
+4. Sur le téléphone, active le [débogage USB](https://developer.android.com/studio/debug/dev-options), branche-le à l'ordinateur de la famille et accepte la demande qui s'affiche. Le débogage USB donne à l'ordinateur beaucoup de pouvoir sur le téléphone : ne le fais jamais sur un ordinateur que tu ne connais pas. Si d'autres personnes se servent de l'ordinateur, ne coche pas « Toujours autoriser ».
 5. Dans Android Studio, choisis ton téléphone en haut, puis clique sur le triangle vert.
 
 Pense à désactiver le débogage USB quand tu as fini.
 
-**Retrouve ta progression.** Dans le jeu d'origine, touche « Sauvegarder ma progression ». Dans le tien, touche « Restaurer une progression » et choisis ce fichier.
+**Retrouve ta progression.** Dans le jeu d'origine, touche « Sauvegarder ma progression ». Dans le tien, touche « Restaurer une progression » et choisis ce fichier. Les parties à distance en cours ne sont pas dans ce fichier : elles restent dans le jeu d'origine.
+
+Choisis ce fichier avec un parent, et prends seulement une sauvegarde faite par toi ou ta famille. Garde-la pour toi : elle contient l'historique de tes parties.
 
 ## Ça ne marche pas ?
 
@@ -209,7 +214,18 @@ Pense à désactiver le débogage USB quand tu as fini.
 
 ## Partage ton jeu
 
-Tu as le droit de donner ta version à tes amis. La [licence GNU GPL](LICENSE) demande en échange de donner aussi ton code source, sous la même licence, et de dire que tu as modifié le jeu. Avant de publier quelque chose sur Internet, parles-en à un parent, et n'y mets ni ton nom, ni ta photo, ni ton école.
+Tu as le droit de donner ta version à tes amis. La [licence GNU GPL](LICENSE) demande en échange de donner aussi ton code source, sous la même licence, et de dire que tu as modifié le jeu.
+
+**Pour donner ton code source.** N'envoie pas ton dossier de travail : il contient des fichiers cachés, parfois avec ton prénom.
+1. Extrais encore une fois le ZIP d'origine, dans un nouveau dossier.
+2. Copies-y seulement les fichiers que tu as changés ou créés, à la même place.
+3. Envoie ce nouveau dossier.
+
+N'y mets jamais `.env.production`, `.env.development.local`, une sauvegarde de progression ni `debug.keystore`.
+
+Donne toujours le code de la même version que l'appli que tu partages.
+
+Avant de publier quelque chose sur Internet, parles-en à un parent, et n'y mets ni ton nom, ni ta photo, ni ton école.
 
 **Pour donner l'appli à des copains, avec un parent.** Le triangle vert d'Android Studio installe une version d'essai, faite pour ton propre téléphone. Pour les autres, construis la version finale :
 1. Dans Android Studio, ouvre **Build**, puis **Select Build Variant**, et choisis `release` pour `app`.

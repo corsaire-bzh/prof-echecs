@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MAX, exportText, parseBackup, previous, putBack, readBackup, restore } from '../src/backup.js';
+import { MAX, exportText, parseBackup, previous, putBack, readBackup, repair, restore } from '../src/backup.js';
 import { collect, miss } from '../src/review.js';
 import { Game } from '../src/game.js';
 
-function memory(init = {}, quota = Infinity) {
-  const m = new Map(Object.entries(init));
-  return { get length() { return m.size; }, key: (i) => [...m.keys()][i] ?? null, getItem: (k) => m.get(k) ?? null, clear: () => m.clear(),
-    setItem: (k, v) => { if (v.length > quota) throw new Error('quota'); m.set(k, String(v)); }, all: () => Object.fromEntries(m) };
+console.error = console.warn = () => {}; // les pannes simulées sont voulues
+// `fails(n)` : l'écriture ou le retrait numéro n échoue. `blind(n, k)` : la lecture numéro n échoue (erreur, ou valeur manquante si 'vide').
+function memory(init = {}, quota = Infinity, fails = () => false, blind = () => false) {
+  const m = new Map(Object.entries(init)); let n = 0, r = 0;
+  const look = (k, v) => { r += 1; const b = blind(r, k); if (b === 'vide') return null; if (b) throw new Error('lecture'); return v; };
+  const step = () => { n += 1; if (fails(n)) throw new Error('panne'); };
+  return { get length() { return look('#', m.size) ?? 0; }, key: (i) => look('#', [...m.keys()][i] ?? null), getItem: (k) => look(k, m.get(k) ?? null), get reads() { return r; }, see() { blind = () => false; }, clear: () => { throw new Error('rien ne doit être vidé'); }, get steps() { return n; }, heal() { fails = () => false; },
+    removeItem: (k) => { step(); m.delete(k); }, setItem: (k, v) => { step(); if (v.length > quota) throw new Error('quota'); m.set(k, String(v)); }, all: () => Object.fromEntries(m) };
 }
 const FEN = 'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2', KEPT = 'avant-restauration';
 const MOMENT = { ply: 2, fen: FEN, phase: 'ouverture', kind: 'gaffe', loss: 60, theme: 'mat_subi', text: 'Ce coup permet Dh4, échec et mat.', played: 'g2g4', playedSan: 'g4', best: 'e2e4', bestSan: 'e4', why: ['Il prend le centre.'] };
@@ -43,7 +47,8 @@ test('si la mémoire est pleine, l\'ancienne progression revient', () => {
 });
 const file = (data) => JSON.stringify({ app: 'prof-echecs', version: 1, date: 1, data: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, JSON.stringify(v)])) });
 test('les parties à distance ne sortent pas du téléphone, et y restent', () => {
-  const mine = JSON.stringify({ name: 'Dame du gambit', games: [{ code: 'ABCDEFGH', token: 'SECRET' }] }), to = memory({ ...full(), distance: mine, [KEPT]: '{"data":{}}' });
+  const out = exportText(memory({ ...full(), distance: '{"name":"","games":[{"code":"ABCDEFGH","token":"SECRET","no":41,"since":1234567,"recorded":77}]}' })); for (const x of ['distance', 'ABCDEFGH', 'SECRET', '"since"', '1234567', '"recorded"']) assert.ok(!out.includes(x), x);
+  const mine = JSON.stringify({ name: 'Dame du gambit', games: [{ code: 'ABCDEFGH', token: 'SECRET', no: 41, since: 1234567, recorded: 77 }] }), to = memory({ ...full(), distance: mine, [KEPT]: '{"data":{}}' });
   const text = exportText(to); assert.ok(!text.includes('SECRET') && !text.includes(KEPT));
   // Un ancien fichier avec ses clés, ou un fichier piégé avec une fausse copie de secours : ignorés.
   const old = parseBackup(file({ lecons: ['a'], distance: { games: [{ code: 1 }] }, [KEPT]: { date: 1, data: { lecons: 'piège' } } }));
@@ -81,4 +86,108 @@ test('l\'ancienne progression reste récupérable, et l\'échange se fait dans l
 });
 test('sans place pour la copie, rien ne change', () => {
   const start = { lecons: '["a"]', [KEPT]: '{"data":{}}' }, to = memory(start, 25); assert.throws(() => restore(to, parseBackup(file({ lecons: ['b'] })))); assert.deepEqual(to.all(), start);
+});
+
+// Chaque étape tombe en panne à son tour : une fois, ou elle et toutes les suivantes, ou toute écriture trop longue.
+const DOING = 'restauration-en-cours', ONLINE = { distance: '{"name":"","games":[{"code":"ABCDEFGH","token":"CLE"}]}', entree: '[{"code":"HGFEDCBA","token":"CLE2","at":1}]' };
+const OPERATIONS = {
+  'restaurer un fichier': (s) => restore(s, parseBackup(file({ lecons: ['b'], defi: {}, nouveau: 'x' })), { now: 7 }),
+  'remettre la progression d\'avant': (s) => putBack(s),
+  'restaurer depuis l\'écran de secours': (s) => restore(s, parseBackup(file({ lecons: ['c'] })), { rescue: true, now: 7 }),
+};
+for (const [name, run] of Object.entries(OPERATIONS)) test(`panne à chaque étape : ${name}`, () => {
+  const start = { ...full(), ...ONLINE, reste: '1', [KEPT]: JSON.stringify({ date: 3, data: { lecons: '["vieux"]', partie: 'null' } }) }, good = memory(start); run(good);
+  assert.ok(good.steps > 5); assert.equal(good.getItem(DOING), null); for (const k of Object.keys(ONLINE)) assert.equal(good.getItem(k), ONLINE[k]);
+  for (let i = 1; i <= good.steps; i++) for (const fails of [(n) => n === i, (n) => n >= i, (n) => n === i || n === i + 1, (n) => n >= i && n % 2 === i % 2]) {
+    const s = memory(start, Infinity, fails); let error;
+    try { run(s); } catch (e) { error = e; }
+    assert.ok(error, `étape ${i}`); for (const k of Object.keys(ONLINE)) assert.equal(s.getItem(k), ONLINE[k]);
+    if (!error.partial) { assert.deepEqual(s.all(), start, `étape ${i}`); continue; }
+    // Le retour en arrière a échoué aussi : tout est encore là, dans la copie. À l'ouverture suivante, tout revient.
+    const copy = JSON.parse(s.getItem(DOING)); assert.deepEqual([copy.data.lecons, copy.data.historique, copy.before], [start.lecons, start.historique, start[KEPT]]);
+    s.heal(); assert.equal(repair(s), true); assert.deepEqual(s.all(), start, `étape ${i}, réparée`);
+  }
+});
+test('appli fermée en pleine restauration : la progression revient à l\'ouverture', () => {
+  const start = { ...full(), ...ONLINE }, good = memory(start); OPERATIONS['restaurer un fichier'](good);
+  for (let i = 2; i <= good.steps; i++) { // tout s'arrête après l'étape i - 1 : aucun retour en arrière n'a lieu
+    const s = memory(start, Infinity, (n) => n >= i); assert.throws(() => OPERATIONS['restaurer un fichier'](s)); s.heal(); assert.equal(repair(s), true); assert.deepEqual(s.all(), start);
+  }
+  const calm = memory(start); assert.equal(repair(calm), true); assert.deepEqual([calm.steps, calm.all()], [0, start]);
+  for (const bad of ['{', '{}', '{"data":{"a":1},"before":null}']) { const s = memory({ ...start, [DOING]: bad }); assert.equal(repair(s), true); assert.equal(s.steps, 0); }
+});
+// État laissé par une restauration coupée au milieu.
+const halfway = (start, step = 5) => { const s = memory(start, Infinity, (n) => n >= step); assert.throws(() => OPERATIONS['restaurer un fichier'](s)); return s.all(); };
+test('réparation : chaque lecture tombe en panne à son tour, rien n\'est perdu', () => {
+  const start = { ...full(), ...ONLINE, reste: '1', [KEPT]: '{"date":3,"data":{}}' }, half = halfway(start), good = memory(half); assert.notDeepEqual(half, start); assert.equal(repair(good), true); assert.ok(good.reads > 10);
+  let refused = 0;
+  for (let i = 1; i <= good.reads; i++) for (const blind of [(n) => n === i, (n) => n >= i, (n) => n === i && 'vide', (n) => n >= i && 'vide']) {
+    // Longueur ou nom de clé manquants : un vrai navigateur ne le fait pas en silence.
+    const s = memory(half, Infinity, undefined, (n, k) => { const b = blind(n); return b === 'vide' && k === '#' ? true : b; }), was = s.all(), ok = repair(s);
+    if (ok) { assert.deepEqual(s.all(), start, `lecture ${i}`); continue; }
+    refused++; assert.deepEqual([s.all(), s.steps], [was, 0], `lecture ${i} : rien n'est écrit`);
+    s.see(); assert.equal(repair(s), true); assert.deepEqual(s.all(), start);
+  }
+  assert.ok(refused > 10);
+});
+test('réparation : lecture en panne au second essai, après des écritures ratées : la copie reste', () => {
+  const start = { ...full(), ...ONLINE, reste: '1' }, half = halfway(start), good = memory(half); repair(good);
+  for (let i = 1; i <= good.steps; i++) {
+    let broken = false; const s = memory(half, Infinity, (n) => { broken ||= n >= i; return n >= i; }, () => broken);
+    assert.equal(repair(s), false); assert.equal(s.all()[DOING], half[DOING]); s.see(); s.heal(); assert.equal(repair(s), true); assert.deepEqual(s.all(), start, `étape ${i}`);
+  }
+});
+test('restauration : lecture en panne, avant ou pendant le retour en arrière, toujours annoncée juste', () => {
+  const start = { ...full(), ...ONLINE, reste: '1', [KEPT]: '{"date":3,"data":{"lecons":"[]"}}' };
+  for (const [name, run] of Object.entries(OPERATIONS)) {
+    const good = memory(start); run(good);
+    for (let i = 1; i <= good.reads; i++) { const s = memory(start, Infinity, undefined, (n) => n === i); try { run(s); } catch { assert.deepEqual([s.all(), s.steps], [start, 0], `${name}, lecture ${i}`); } }
+    for (let i = 2; i <= good.steps; i++) {
+      let broken = false; const s = memory(start, Infinity, (n) => { broken ||= n >= i; return n >= i; }, () => broken); let error;
+      try { run(s); } catch (e) { error = e; }
+      assert.equal(error.partial, true, `${name}, étape ${i}`); s.see(); s.heal(); assert.equal(repair(s), true); assert.deepEqual(s.all(), start);
+    }
+  }
+});
+test('marque illisible : écran « Réessayer » ; marque invalide : l\'accueil s\'ouvre et rien n\'est touché', () => {
+  const start = { ...full(), ...ONLINE };
+  for (const how of [true, 'vide']) { const s = memory({ ...start, [DOING]: '{' }, Infinity, undefined, (n, k) => k === DOING && how); assert.equal(repair(s), false); assert.equal(s.steps, 0); }
+  for (const bad of ['', '{', 'null', '5', '[]', '{}', '{"data":[]}', '{"data":{"a":1},"before":null}', '{"data":{"a":"1"}}', '{"data":{"a":"1"},"before":2}']) {
+    const s = memory({ ...start, [DOING]: bad }), was = s.all(); assert.equal(repair(s), true, bad); assert.deepEqual([s.all(), s.steps], [was, 0]);
+    OPERATIONS['restaurer un fichier'](s); assert.equal(s.getItem('lecons'), '["b"]'); assert.equal(s.getItem(DOING), null, 'une restauration reste possible'); assert.equal(previous(s).data.lecons, start.lecons);
+  }
+  // Les clés des parties à distance ne servent pas à réparer : illisibles, elles ne bloquent rien.
+  const s = memory(halfway(start), Infinity, undefined, (n, k) => k in ONLINE); assert.equal(repair(s), true); assert.deepEqual(s.all(), start);
+});
+test('en pleine session, une ancienne progression ne passe jamais par-dessus la nouvelle', () => {
+  const played = { lecons: '["joué depuis"]', [DOING]: JSON.stringify({ date: 1, data: { lecons: '["a"]' }, before: null }) };
+  for (const run of [OPERATIONS['restaurer un fichier'], OPERATIONS['restaurer depuis l\'écran de secours']]) { const s = memory(played); assert.throws(() => run(s), (e) => e.partial === true); assert.deepEqual([s.all(), s.steps], [played, 0]); }
+});
+test('écran de secours : une copie d\'avant illisible n\'est pas remplacée', () => {
+  const start = { defi: '{"day":1}', [KEPT]: '{"date":7,"data":{"lecons":"[]"}}' };
+  for (const how of [true, 'vide']) { const s = memory(start, Infinity, undefined, (n, k) => k === KEPT && how); assert.throws(() => OPERATIONS['restaurer depuis l\'écran de secours'](s)); assert.deepEqual(s.all(), start); }
+});
+test('tant que la réparation échoue, une autre restauration ne démarre pas', () => {
+  const s = memory({ lecons: '["mélange"]', [DOING]: JSON.stringify({ date: 1, data: { lecons: '["a"]' }, before: null }) }, Infinity, () => true), was = s.all();
+  assert.throws(() => OPERATIONS['restaurer un fichier'](s), /réparée/); assert.deepEqual(s.all(), was);
+});
+test('code entré et copie en cours : ni exportés, ni acceptés depuis un fichier', () => {
+  const text = exportText(memory({ ...full(), ...ONLINE, [DOING]: '{"x":"SECRET"}' })); assert.ok(!/CLE|SECRET/.test(text));
+  assert.deepEqual(Object.keys(parseBackup(file({ lecons: ['a'], entree: [{ code: 'X' }], [DOING]: { data: {} } })).data), ['lecons']);
+});
+// Comme un vrai téléphone : la place est comptée en tout, pas valeur par valeur.
+function phone(init, room) {
+  const s = memory(init), set = s.setItem, size = () => Object.entries(s.all()).reduce((n, [k, v]) => n + k.length + v.length, 0);
+  s.setItem = (k, v) => { if (size() - (s.getItem(k)?.length ?? -k.length) + v.length > room.max) throw new Error('plein'); set(k, v); };
+  return Object.assign(s, { size });
+}
+test('mémoire presque pleine, à toutes les tailles : restauré en entier, ou exactement comme avant', () => {
+  const start = { ...ONLINE, a: 'x'.repeat(900), b: 'y', c: 'z'.repeat(40), [KEPT]: '{"date":1,"data":{}}' }, next = { data: { a: 'n', b: 'm'.repeat(700), c: 'k'.repeat(300), d: 'l'.repeat(200) } };
+  let done = 0, kept = 0;
+  for (let max = phone(start, { max: 1e9 }).size(); max < 6000; max += 7) {
+    const s = phone(start, { max });
+    try { restore(s, next, { now: 7 }); done++; assert.equal(s.getItem('d'), next.data.d); assert.equal(previous(s).data.a, start.a); assert.equal(s.getItem(DOING), null); }
+    catch (e) { kept++; assert.equal(e.partial, undefined, `place ${max}`); assert.deepEqual(s.all(), start); }
+  }
+  assert.ok(done > 50 && kept > 50);
 });

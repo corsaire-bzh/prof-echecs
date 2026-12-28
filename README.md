@@ -3,13 +3,23 @@
 Un jeu d'échecs pour téléphone Android, en français, avec un professeur qui explique. Il est fait pour les débutants.
 C'est un projet familial : gratuit, sans publicité, sans achat et sans compte à créer.
 
-Cette page permet à chacun de lire le code du jeu, c'est-à-dire de voir exactement ce qu'il fait.
+Cette page permet à chacun de lire le code du jeu, c'est-à-dire de voir exactement ce qu'il fait. Elle présente la version 1.4.
+
+<img src="mode-d-emploi/distance-accueil.png" width="240" alt="L'accueil du jeu : nouvelle partie, défi du jour, jouer à distance, leçons"> <img src="mode-d-emploi/video.png" width="240" alt="Une image de la vidéo de démarrage : une tour blanche face au roi noir">
 
 ## Ce qu'on peut faire
 - Jouer contre le professeur, avec plusieurs niveaux. Il prévient en cas de grosse erreur, donne des indices et permet de reprendre un coup.
 - Suivre 92 leçons : règles, ouvertures, milieu de partie, finales, et des parties inspirées de la série « Le Jeu de la dame ».
 - Résoudre trois positions par jour et revoir ses erreurs.
 - Jouer à distance avec un copain, grâce à un code d'invitation.
+
+## Les nouveautés de la version 1.4
+- **Un nouveau style, « Grand ciel ».** Des couleurs claires, de gros boutons, des dessins et un cavalier professeur, pensés pour les enfants.
+- **Une vidéo de démarrage en 3D.** Elle montre la « partie de l'Opéra », jouée par Paul Morphy à Paris en 1858. Un toucher la passe.
+- **Des parties à distance plus faciles à retrouver.** « Mes parties » indique contre qui on joue, qui doit jouer, le numéro de la partie et quand elle a commencé. Les parties finies sont gardées dans « Mes progrès ».
+- **Moins de mauvaises surprises.** Le jeu prévient avant de remplacer une partie en cours, et il explique ce qu'est un pat quand il arrive.
+- **Une progression mieux protégée.** Si le téléphone n'arrive pas à enregistrer une partie finie, le jeu le dit et propose de réessayer. Une restauration interrompue est réparée à l'ouverture suivante.
+- **« Faites-en votre jeu ».** Cette page du jeu invite à le modifier et mène aux deux guides ci-dessous.
 
 ## Faites-en votre jeu !
 Il manque quelque chose ? Ajoutez-le ! Le code est ouvert à tous : prenez-le, changez-le, avec ou sans IA, seul ou avec un parent. Le [mode d'emploi illustré](MODE-D-EMPLOI.md) guide les débutants pas à pas : changer les couleurs, ajouter un mot, inventer un défi, puis mettre sa version sur un téléphone. Un [deuxième guide](MODE-D-EMPLOI-SERVEUR.md) montre comment créer son propre serveur pour jouer à distance.
@@ -55,6 +65,8 @@ Capacitor, Vite et JavaScript, avec le moteur Stockfish. Tout marche hors ligne,
 - `src/music.js` : musiques
 - `src/online*.js`, `serveur/` : jeu à distance
 - `src/yours.js` : page « Faites-en votre jeu »
+- `src/intro.js`, `public/intro-prof-echecs.mp4` : vidéo de démarrage. Les scripts qui l'ont créée sont dans [video-intro/](video-intro/LISEZ-MOI.md)
+- `src/style.css`, `public/dessins`, `public/polices` : style « Grand ciel »
 - `android/` : projet Android
 
 ### Construire

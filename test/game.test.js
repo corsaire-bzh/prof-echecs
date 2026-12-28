@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from 'chess.js';
-import { Game, levelOf, opponentMove, split } from '../src/game.js';
+import { Game, levelOf, opponentMove, split, explained } from '../src/game.js';
 import { nodeEngine } from './node-engine.js';
 const g = (s, o = {}) => new Game({ moves: s.split(' '), ...o });
 
@@ -31,6 +31,11 @@ test('règles : roque, prise en passant, promotion, pat, répétition', () => {
   assert.equal(g('a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6 b7a8n').chess.get('a8').type, 'n');
   assert.match(g('g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8').result.text, /trois fois/);
   assert.match(g('e2e3 a7a5 d1h5 a8a6 h5a5 h7h5 h2h4 a6h6 a5c7 f7f6 c7d7 e8f7 d7b7 d8d3 b7b8 d3h7 b8c8 f7g6 c8e6').result.text, /Pat/);
+});
+test('pat : expliqué au joueur, avec le roi seul ou d\'autres pièces bloquées ; les autres fins gardent leur texte', () => {
+  const end = (fen) => { const x = g('e2e4'); x.chess.load(fen); return x.result.text; }, why = 'Pat : partie nulle. Le roi n\'est pas en échec, mais son camp n\'a plus aucun coup possible.';
+  for (const fen of ['7k/5Q2/6K1/8/8/8/8/8 b - - 0 1', '8/8/8/p7/P7/6k1/5q2/7K w - - 0 1']) { assert.equal(end(fen), 'Pat : partie nulle.', 'texte court dans l\'historique'); assert.equal(explained(end(fen)), why); }
+  for (const t of [end('7k/8/6K1/8/8/8/8/8 b - - 0 1'), end('7k/8/6K1/8/8/8/8/R7 b - - 100 90'), end('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1'), g('g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8').result.text]) { assert.match(t, /^(Nulle : (plus assez|50 coups|la même)|Échec et mat)/); assert.equal(explained(t), t); }
 });
 test('chaque niveau joue des coups légaux ; annuler interrompt la recherche', async () => {
   const e = nodeEngine();

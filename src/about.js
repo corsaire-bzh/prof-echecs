@@ -8,10 +8,12 @@ const PARTS = [
   ['chess.js 1.4', 'Règles du jeu. Jeff Hlywa, licence BSD à deux clauses.', 'licences/chess.js.txt'],
   ['Capacitor 9', 'Fait tourner le jeu sur Android. Drifty Co., licence MIT.', 'licences/capacitor.txt'],
   ['AndroidX et Kotlin', 'Bibliothèques Android utilisées par Capacitor. Google et JetBrains, licence Apache 2.0.', 'licences/apache-2.0.txt'],
+  ['Baloo 2', 'Lettres des titres et des boutons. The Baloo 2 Project Authors, licence SIL Open Font License 1.1.', 'licences/baloo2.txt'],
+  ['Nunito', 'Lettres des textes. The Nunito Project Authors, licence SIL Open Font License 1.1.', 'licences/nunito.txt'],
   ['Sons FluidR3', 'Instruments des musiques du jeu. Frank Wen, licence MIT.', 'licences/fluidr3.txt'],
 ];
 export function aboutScreen(root) {
-  root.append(head('À propos et licences'), h('p', {}, 'Prof d\'échecs utilise ces logiciels et ces sons. Merci à leurs auteurs !'), ...PARTS.flatMap(([name, text, file, source]) => {
+  root.append(head('À propos et licences'), h('p', {}, 'Prof d\'échecs utilise ces logiciels, ces lettres et ces sons. Merci à leurs auteurs !'), ...PARTS.flatMap(([name, text, file, source]) => {
     const body = h('pre', { class: 'licence' }, 'Chargement…');
     let read = false;
     const box = h('details', { ontoggle: async () => {

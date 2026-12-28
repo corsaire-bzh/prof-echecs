@@ -1,5 +1,9 @@
 import { Chess } from 'chess.js';
 
+// Fin de partie, telle qu'elle est dite au joueur. Le texte court reste celui de l'historique et des listes.
+const PAT = 'Pat : partie nulle.';
+export const explained = (text) => (text === PAT ? `${PAT} Le roi n'est pas en échec, mais son camp n'a plus aucun coup possible.` : text);
+
 export const LEVELS = [
   { id: 'premiers', name: 'Premiers pas', note: 'Joue presque au hasard', random: 400, depth: 3 },
   { id: 'debutant', name: 'Débutant', note: 'Fait souvent des erreurs', random: 130 },
@@ -143,7 +147,7 @@ export class Game {
       const win = c.turn() !== this.color;
       return { win, text: win ? 'Échec et mat, tu as gagné !' : 'Échec et mat, le professeur gagne.' };
     }
-    if (c.isStalemate()) return { win: null, text: 'Pat : partie nulle.' };
+    if (c.isStalemate()) return { win: null, text: PAT };
     if (c.isInsufficientMaterial()) return { win: null, text: 'Nulle : plus assez de pièces pour mater.' };
     if (c.isThreefoldRepetition()) return { win: null, text: 'Nulle : la même position est arrivée trois fois.' };
     if (c.isDrawByFiftyMoves()) return { win: null, text: 'Nulle : 50 coups sans prise ni coup de pion.' };

@@ -9,6 +9,8 @@ Le jeu contient ou utilise le travail d'autres personnes. Merci à elles.
 | Capacitor 9 | Fait tourner le jeu sur Android | Drifty Co. | [MIT](public/licences/capacitor.txt) |
 | AndroidX et Kotlin | Bibliothèques Android | Google, JetBrains | [Apache 2.0](public/licences/apache-2.0.txt) |
 | Gradle Wrapper | Lance la construction Android | Auteurs de Gradle | [Apache 2.0](public/licences/apache-2.0.txt) |
+| Baloo 2 | Lettres des titres et des boutons | The Baloo 2 Project Authors | [SIL OFL 1.1](public/licences/baloo2.txt) |
+| Nunito | Lettres des textes | The Nunito Project Authors | [SIL OFL 1.1](public/licences/nunito.txt) |
 | FluidR3 GM | Sons des instruments, guitares comprises | Frank Wen | [MIT](public/licences/fluidr3.txt) |
 
 ## Code source de Stockfish
@@ -21,6 +23,9 @@ Les deux fichiers `public/engine/stockfish-19-lite-single.js` et `.wasm` viennen
 
 ## Musiques
 Les quatre morceaux de `public/musique` sont des compositions originales faites pour ce jeu, jouées avec les sons FluidR3 GM. Ils sont sous la même licence que le jeu.
+
+## Vidéo de démarrage et dessins
+La vidéo et les dessins de `public/dessins` ont été créés pour ce jeu et sont sous la même licence. Le titre de la vidéo est dessiné avec la police Georgia de Windows, qui n'est pas distribuée ici.
 
 ## Série « Le Jeu de la dame »
 Ce projet n'a aucun lien avec la série, ses auteurs ou Netflix. Les textes des leçons sont écrits pour ce jeu et s'appuient sur des coups d'échecs.

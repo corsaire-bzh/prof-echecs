@@ -2,10 +2,11 @@
 import { DurableObject } from 'cloudflare:workers';
 import { ipKey } from './adresse.js';
 import { CODE, isName, newCode } from './commun.js';
-import { accepted, apply, colorOf, expiry, hostOf, isFull, join, newParty, other, quit, view } from './regles.js';
+import { accepted, apply, colorOf, expiry, hostOf, isFull, isSeen, join, newParty, other, quit, sameView, view } from './regles.js';
 
 const PROTOCOL = 'prof-echecs', TOKEN = /^[0-9a-f]{64}$/;
 const FRESH = 60e3; // sans signe de vie depuis ce délai, un joueur n'est plus « en ligne »
+const RETRY = 60e3; // délai avant un nouvel essai, quand un effacement a échoué
 const FLOOD = { count: 30, window: 10e3 };
 const hashOf = async (token) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
@@ -26,15 +27,17 @@ export class Partie extends DurableObject {
     await this.ctx.storage.transaction(async (t) => { await t.put('partie', next); await t.setAlarm(this.end(next)); });
     this.party = next;
   }
+  // Même ordre pour l'effacement. `deleteAll` retire aussi l'alarme. S'il échoue, la partie reste entière et une alarme réessaiera.
   async erase() {
+    try { await this.ctx.storage.deleteAll(); } catch (e) { await this.later().catch(() => {}); throw e; }
     this.party = null;
     for (const ws of this.ctx.getWebSockets()) ws.close(4404, 'fin');
-    await this.ctx.storage.deleteAlarm();
-    await this.ctx.storage.deleteAll();
   }
+  later() { return this.ctx.storage.setAlarm(Math.max(this.party ? this.until : 0, Date.now() + RETRY)); }
   async alarm() {
-    if (!this.party || Date.now() >= this.until) await this.erase();
-    else await this.ctx.storage.setAlarm(this.until);
+    if (this.party && Date.now() < this.until) return this.ctx.storage.setAlarm(this.until);
+    // Une alarme qui sonne n'est plus programmée. Si `later` échoue aussi, l'erreur sort et Cloudflare relance l'alarme.
+    try { await this.erase(); } catch (e) { console.error(e); await this.later(); }
   }
 
   async create(color, name, token) {
@@ -67,11 +70,13 @@ export class Partie extends DurableObject {
     await this.erase();
     return true;
   }
-  // Quitte la partie pour de bon, et renvoie son dernier état. Avant l'acceptation, il n'y a rien à garder.
-  async leave(token) {
+  // Quitte la partie pour de bon, et renvoie son dernier état : { last }. Avant l'acceptation, il n'y a rien à garder.
+  // `seen` (facultatif) : ce que le joueur voyait en décidant. Si ce n'est plus vrai, rien ne change et il reçoit l'état actuel : { now }.
+  async leave(token, seen) {
     const color = await this.who(token);
     if (!color) return null;
-    if (!accepted(this.party)) { await this.erase(); return {}; }
+    if (seen && !sameView(this.party, seen)) return { now: this.see(color) };
+    if (!accepted(this.party)) { await this.erase(); return { last: {} }; }
     const { hash } = this.party.players[color], next = structuredClone(this.party), empty = quit(next, color, Date.now());
     const last = view(next, color);
     if (empty) await this.erase();
@@ -80,7 +85,7 @@ export class Partie extends DurableObject {
       for (const ws of this.ctx.getWebSockets(hash)) ws.close(4404, 'fin');
       this.broadcast();
     }
-    return last;
+    return { last };
   }
   async who(token) { const hash = await hashOf(token); return this.live && colorOf(this.live, hash); }
 
@@ -178,7 +183,11 @@ async function route(request, env) {
   }
   if (action === 'etat') { const v = await party(code).state(b.token); return v ? json(v) : lost(); }
   if (action === 'annuler') return await party(code).cancel(b.token) ? json({}) : lost();
-  if (action === 'quitter') { const v = await party(code).leave(b.token); return v ? json(v) : lost(); }
+  if (action === 'quitter') {
+    if (b.vu !== undefined && !isSeen(b.vu)) return json({ error: 'demande' }, 400);
+    const v = await party(code).leave(b.token, b.vu);
+    return !v ? lost() : v.now ? json(v.now, 409) : json(v.last);
+  }
   return lost();
 }
 

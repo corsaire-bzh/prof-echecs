@@ -4,6 +4,8 @@
 
 Fais d'abord les étapes 1 à 3 du [mode d'emploi du jeu](MODE-D-EMPLOI.md) : tu dois savoir lancer le jeu sur l'ordinateur.
 
+Compte de 10 minutes à une heure. C'est plus rapide si le parent a déjà un compte Google et l'habitude de l'ordinateur.
+
 | Étape | Ce que tu vas faire | Qui |
 |---|---|---|
 | 1 | Essayer le serveur sur l'ordinateur, sans créer de compte | Toi |
@@ -18,6 +20,7 @@ Fais d'abord les étapes 1 à 3 du [mode d'emploi du jeu](MODE-D-EMPLOI.md) : tu
 - **L'offre gratuite suffit.** Elle permet 100 000 demandes par jour, bien plus qu'il n'en faut entre copains. Au-delà, le serveur refuse les demandes jusqu'au lendemain. Ne choisissez pas d'offre payante, et n'entrez pas de carte bancaire.
 - **Le serveur sera accessible sur Internet.** Il est fait pour protéger les joueurs : ni messagerie, ni liste de joueurs, des pseudos choisis dans une liste, et un code d'invitation qui ne sert qu'une fois. Ses règles sont expliquées dans [serveur/README.md](serveur/README.md). Si votre enfant modifie le dossier `serveur`, relisez ces règles avec lui.
 - **Ce que le serveur garde :** le pseudo, les coups, les dates et une empreinte technique. Une partie est effacée après 7 jours sans coup.
+- **L'adresse Internet (IP) des joueurs :** le serveur s'en sert pour limiter le nombre de demandes. Le code du jeu ne l'enregistre pas. Cloudflare, qui héberge le serveur, la traite selon ses propres règles.
 
 ## 1. Essaie le serveur sur l'ordinateur
 
@@ -33,7 +36,7 @@ Il te faut deux fenêtres noires : une pour le serveur, une pour le jeu.
    npm run dev
    ```
 
-   Des avertissements en anglais peuvent s'afficher, par exemple sur des « install scripts » ou sur un outil nommé `cf`. C'est normal : n'installe rien de plus.
+   La première fois, un adulte lit tous les avertissements en entier. Deux sont normaux, en anglais : l'un parle de « install scripts », l'autre d'un outil nommé `cf`. N'installe rien de plus. Pour tout autre avertissement, ou si Windows demande une autorisation, arrête-toi et demande à un adulte.
 
 4. Attends la ligne qui commence par `Ready on` et se termine par `8788`, puis laisse cette fenêtre ouverte.
 
@@ -78,9 +81,10 @@ Pour l'instant, tout se passe dans ton ordinateur. Tu peux t'arrêter là, ou co
 ## 2. Crée le compte Cloudflare (un parent)
 
 1. Ouvrez https://dash.cloudflare.com/sign-up
-2. Entrez votre adresse mail et un mot de passe long, que vous n'utilisez nulle part ailleurs.
-3. Ouvrez le mail de Cloudflare et cliquez sur le lien pour confirmer l'adresse.
-4. Activez la double authentification dans les réglages de votre profil.
+2. Choisissez une des deux façons :
+   - **Avec Google, le plus rapide :** si vous avez une adresse Gmail, choisissez l'option Google et prenez votre compte, pas celui de l'enfant. Il n'y a pas de nouveau mot de passe à inventer.
+   - **Avec une adresse mail :** entrez-la avec un mot de passe long, que vous n'utilisez nulle part ailleurs. Ouvrez ensuite le mail de Cloudflare et cliquez sur le lien pour confirmer l'adresse.
+3. Activez la double authentification dans les réglages de votre profil. Si vous passez par Google, activez-la aussi sur votre compte Google : c'est lui qui ouvre la porte.
 
 Il n'y a pas besoin d'acheter un nom de domaine : si on vous le propose, passez cette étape. Ne donnez jamais le mot de passe à une IA, et ne l'écrivez pas dans le code.
 
@@ -117,7 +121,9 @@ Il n'y a pas besoin d'acheter un nom de domaine : si on vous le propose, passez 
    https://prof-echecs.les-rois-du-roque.workers.dev
    ```
 
-4. Copie-la et ouvre-la dans le navigateur. Si tu vois `{"error":"introuvable"}`, c'est gagné : ton serveur répond, et il ne montre rien aux curieux. Si la page ne s'ouvre pas, attends quelques minutes et réessaie.
+4. Copie-la et ouvre-la dans le navigateur. Si tu vois `{"error":"introuvable"}`, c'est gagné : ton serveur répond bien à cette adresse. Si la page ne s'ouvre pas, attends quelques minutes et réessaie.
+
+**Si d'autres personnes se servent de l'ordinateur,** un parent tape `npx wrangler logout` à la fin de chaque séance. Sinon, elles pourraient changer ou supprimer le serveur. La prochaine fois, il faudra refaire l'étape 3.
 
 ## 5. Donne l'adresse au jeu
 
@@ -141,7 +147,9 @@ Il n'y a pas besoin d'acheter un nom de domaine : si on vous le propose, passez 
    npx cap sync android
    ```
 
-Ce serveur en ligne ne répond qu'à l'appli du téléphone. Dans le navigateur de l'ordinateur, le jeu continue d'utiliser le serveur de l'étape 1 : c'est voulu.
+Dans le navigateur de l'ordinateur, le jeu continue d'utiliser le serveur de l'étape 1 : c'est voulu.
+
+L'adresse de ton serveur en ligne est publique : quelqu'un qui la connaît peut lui envoyer des demandes. Le serveur refuse les pages web des autres sites, limite le nombre d'essais, et on ne rejoint une partie qu'avec son code. Ne publie pas l'adresse pour autant.
 
 ## 6. Joue entre deux téléphones
 
@@ -149,13 +157,14 @@ Les deux téléphones doivent avoir **ta** version du jeu : l'appli d'origine ut
 
 1. Installe ta version sur les deux téléphones.
 2. Sur l'un, touche « Jouer à distance », puis « Créer un code ».
-3. Donne le code à ton copain, et accepte quand son pseudo s'affiche.
+3. Donne le code à ton copain, à lui seul.
+4. Quand un pseudo s'affiche, demande à ton copain, de vive voix ou au téléphone, si c'est bien lui qui vient de rejoindre. Touche « Accepter » seulement s'il dit oui. Sinon, touche « Refuser ».
 
 Avant de donner ta version à des copains, parles-en à leurs parents : montre-leur ce guide et la partie « À lire par un parent d'abord ».
 
 ## Arrêter le serveur
 
-Tu ne t'en sers plus ? Avec un parent, ouvre une fenêtre noire dans le dossier `serveur`, comme à l'étape 1, et tape :
+Tu ne t'en sers plus ? Avec un parent, ouvre une fenêtre noire dans le dossier `serveur`, comme à l'étape 1. Si l'ordinateur a été déconnecté de Cloudflare avec `npx wrangler logout`, refaites d'abord l'étape 3. Tape ensuite :
 
 ```
 npx wrangler delete
@@ -174,4 +183,4 @@ Le serveur et ses parties disparaissent, pour toi et pour tes copains. `npx wran
 | « Trop d'essais d'un coup » | Attends une minute : le serveur se protège. |
 | L'adresse en ligne affiche `error 1027` | La limite gratuite du jour est atteinte. Elle repart à zéro à minuit UTC, soit 1 h ou 2 h du matin en France. |
 
-Et si tu veux changer le serveur lui-même, commence par lire `serveur/src/regles.js` : il décide de ce qui se passe pendant une partie. Après chaque changement, lance `npm test` dans le dossier `serveur`, puis refais l'étape 4.
+Et si tu veux changer le serveur lui-même, commence par lire `serveur/src/regles.js` : il décide de ce qui se passe pendant une partie. Après chaque changement, lance `npm test` dans le dossier `serveur`, puis refais l'étape 4. Si l'ordinateur a été déconnecté de Cloudflare, un parent refait d'abord l'étape 3.

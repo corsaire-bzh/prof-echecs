@@ -3,7 +3,7 @@ import { Cancelled } from './engine.js';
 import { win } from './analysis.js';
 import { Board, pieceSvg } from './board.js';
 import { PHASES, VAL, describeError, frSan, hanging, inWords, phaseOf, pieceName, reasons, verdict } from './coach.js';
-import { Game, levelOf, opponentMove, split } from './game.js';
+import { Game, explained, levelOf, opponentMove, split } from './game.js';
 import { CHOICES, choiceOf, nextChoice, setMusic, withChoice } from './music.js';
 import { suggestLevel } from './progress.js';
 import { store } from './store.js';
@@ -58,15 +58,20 @@ export function playScreen(root, getEngine, go) {
     save();
     const r = game.result;
     if (r) {
+      const end = explained(r.text);
       busy = false; draw();
       if (game.secret) {
         // Mode amusant : ni statistiques ni analyse.
         const left = game.mask[foe];
-        prof.say([...lines(), r.text, left ? `Ma dame cachée était en ${left}. Tu l'avais devinée ?` : 'Une revanche ?'], { kind: r.win ? 'good' : '', actions: [['Rejouer', () => go('new')]] });
+        prof.say([...lines(), end, left ? `Ma dame cachée était en ${left}. Tu l'avais devinée ?` : 'Une revanche ?'], { kind: r.win ? 'good' : '', actions: [['Rejouer', () => go('new')]] });
         return;
       }
-      store.saveRecord({ ...store.record(game.id), ...game.toJSON(), date: Date.now(), moves: game.moves.slice(0, game.ply), win: r.win, text: r.text });
-      const words = [r.text, r.win ? 'Bravo ! Regardons ensemble ce que tu peux encore améliorer.' : 'Chaque partie apprend quelque chose. Regardons les moments importants.'];
+      // Pas enregistrée : une nouvelle partie l'effacerait. On le dit, et on peut réessayer.
+      if (!store.saveRecord({ ...game.toJSON(), date: Date.now(), moves: game.moves.slice(0, game.ply), win: r.win, text: r.text })) {
+        prof.say([end, 'Mais le téléphone n\'a pas réussi à ranger cette partie dans « Mes progrès ».', 'Touche « Réessayer ». Si ça ne marche pas, demande à un adulte. Si tu rejoues tout de suite, elle sera perdue.'], { kind: 'warn', actions: [['Réessayer', () => turn()], ['Rejouer', () => go('new')]] });
+        return;
+      }
+      const words = [end, end !== r.text ? '' : r.win ? 'Bravo ! Regardons ensemble ce que tu peux encore améliorer.' : 'Chaque partie apprend quelque chose. Regardons les moments importants.'].filter(Boolean); // le pat est déjà expliqué : pas de phrase en plus, pour laisser voir les boutons
       const next = suggestLevel(store.history);
       if (next.id !== game.level) words.push(`Pour ta prochaine partie, je te conseille le niveau ${levelOf(next.id).name}.`);
       prof.say(words, { kind: r.win ? 'good' : '', actions: game.ply > 1 ? [['Analyser', () => go(`analysis/${game.id}`)], ['Rejouer', () => go('new')]] : [['Rejouer', () => go('new')]] });
@@ -171,8 +176,8 @@ export function playScreen(root, getEngine, go) {
     const s = store.settings;
     sheet('Partie', [
       ['Retourner l\'échiquier', () => { orientation = orientation === 'w' ? 'b' : 'w'; draw(); if (busy) board.moves = []; }],
-      [`Aide du professeur : ${s.help ? 'oui' : 'non'}`, () => { store.settings = { ...s, help: !s.help }; }],
-      [`Musique : ${CHOICES.find((c) => c.id === choiceOf(s)).name.toLowerCase()}`, () => { store.settings = withChoice(s, nextChoice(choiceOf(s))); setMusic(store.settings); menu(); }],
+      [`Aide du professeur : ${s.help ? 'oui' : 'non'}`, () => { store.changeSettings((now) => ({ ...now, help: !s.help })); }],
+      [`Musique : ${CHOICES.find((c) => c.id === choiceOf(s)).name.toLowerCase()}`, () => { store.changeSettings((now) => withChoice(now, nextChoice(choiceOf(s)))); setMusic(store.settings); menu(); }],
       !game.result && ['Abandonner', () => { run++; getEngine().cancel(); game.resign(); turn(); }],
       ['Nouvelle partie', () => go('new')], ['Fermer'],
     ].filter(Boolean));

@@ -1,0 +1,1594 @@
+{
+ "start": [
+  {
+   "id": "br_a8",
+   "color": "b",
+   "type": "r",
+   "sq": "a8"
+  },
+  {
+   "id": "bn_b8",
+   "color": "b",
+   "type": "n",
+   "sq": "b8"
+  },
+  {
+   "id": "bb_c8",
+   "color": "b",
+   "type": "b",
+   "sq": "c8"
+  },
+  {
+   "id": "bq_d8",
+   "color": "b",
+   "type": "q",
+   "sq": "d8"
+  },
+  {
+   "id": "bk_e8",
+   "color": "b",
+   "type": "k",
+   "sq": "e8"
+  },
+  {
+   "id": "bb_f8",
+   "color": "b",
+   "type": "b",
+   "sq": "f8"
+  },
+  {
+   "id": "bn_g8",
+   "color": "b",
+   "type": "n",
+   "sq": "g8"
+  },
+  {
+   "id": "br_h8",
+   "color": "b",
+   "type": "r",
+   "sq": "h8"
+  },
+  {
+   "id": "bp_a7",
+   "color": "b",
+   "type": "p",
+   "sq": "a7"
+  },
+  {
+   "id": "bp_b7",
+   "color": "b",
+   "type": "p",
+   "sq": "b7"
+  },
+  {
+   "id": "bp_c7",
+   "color": "b",
+   "type": "p",
+   "sq": "c7"
+  },
+  {
+   "id": "bp_d7",
+   "color": "b",
+   "type": "p",
+   "sq": "d7"
+  },
+  {
+   "id": "bp_e7",
+   "color": "b",
+   "type": "p",
+   "sq": "e7"
+  },
+  {
+   "id": "bp_f7",
+   "color": "b",
+   "type": "p",
+   "sq": "f7"
+  },
+  {
+   "id": "bp_g7",
+   "color": "b",
+   "type": "p",
+   "sq": "g7"
+  },
+  {
+   "id": "bp_h7",
+   "color": "b",
+   "type": "p",
+   "sq": "h7"
+  },
+  {
+   "id": "wp_a2",
+   "color": "w",
+   "type": "p",
+   "sq": "a2"
+  },
+  {
+   "id": "wp_b2",
+   "color": "w",
+   "type": "p",
+   "sq": "b2"
+  },
+  {
+   "id": "wp_c2",
+   "color": "w",
+   "type": "p",
+   "sq": "c2"
+  },
+  {
+   "id": "wp_d2",
+   "color": "w",
+   "type": "p",
+   "sq": "d2"
+  },
+  {
+   "id": "wp_e2",
+   "color": "w",
+   "type": "p",
+   "sq": "e2"
+  },
+  {
+   "id": "wp_f2",
+   "color": "w",
+   "type": "p",
+   "sq": "f2"
+  },
+  {
+   "id": "wp_g2",
+   "color": "w",
+   "type": "p",
+   "sq": "g2"
+  },
+  {
+   "id": "wp_h2",
+   "color": "w",
+   "type": "p",
+   "sq": "h2"
+  },
+  {
+   "id": "wr_a1",
+   "color": "w",
+   "type": "r",
+   "sq": "a1"
+  },
+  {
+   "id": "wn_b1",
+   "color": "w",
+   "type": "n",
+   "sq": "b1"
+  },
+  {
+   "id": "wb_c1",
+   "color": "w",
+   "type": "b",
+   "sq": "c1"
+  },
+  {
+   "id": "wq_d1",
+   "color": "w",
+   "type": "q",
+   "sq": "d1"
+  },
+  {
+   "id": "wk_e1",
+   "color": "w",
+   "type": "k",
+   "sq": "e1"
+  },
+  {
+   "id": "wb_f1",
+   "color": "w",
+   "type": "b",
+   "sq": "f1"
+  },
+  {
+   "id": "wn_g1",
+   "color": "w",
+   "type": "n",
+   "sq": "g1"
+  },
+  {
+   "id": "wr_h1",
+   "color": "w",
+   "type": "r",
+   "sq": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "color": "w",
+   "type": "p",
+   "moves": [
+    [
+     "wp_e2",
+     "e2",
+     "e4"
+    ]
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "c8": "bb_c8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "d7": "bp_d7",
+    "e7": "bp_e7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e4": "wp_e2",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "d2": "wp_d2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "d1": "wq_d1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "g1": "wn_g1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "e5",
+   "color": "b",
+   "type": "p",
+   "moves": [
+    [
+     "bp_e7",
+     "e7",
+     "e5"
+    ]
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "c8": "bb_c8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "d7": "bp_d7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e5": "bp_e7",
+    "e4": "wp_e2",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "d2": "wp_d2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "d1": "wq_d1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "g1": "wn_g1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Nf3",
+   "color": "w",
+   "type": "n",
+   "moves": [
+    [
+     "wn_g1",
+     "g1",
+     "f3"
+    ]
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "c8": "bb_c8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "d7": "bp_d7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e5": "bp_e7",
+    "e4": "wp_e2",
+    "f3": "wn_g1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "d2": "wp_d2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "d1": "wq_d1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "d6",
+   "color": "b",
+   "type": "p",
+   "moves": [
+    [
+     "bp_d7",
+     "d7",
+     "d6"
+    ]
+   ],
+   "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "c8": "bb_c8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "d6": "bp_d7",
+    "e5": "bp_e7",
+    "e4": "wp_e2",
+    "f3": "wn_g1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "d2": "wp_d2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "d1": "wq_d1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "d4",
+   "color": "w",
+   "type": "p",
+   "moves": [
+    [
+     "wp_d2",
+     "d2",
+     "d4"
+    ]
+   ],
+   "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "c8": "bb_c8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "d6": "bp_d7",
+    "e5": "bp_e7",
+    "d4": "wp_d2",
+    "e4": "wp_e2",
+    "f3": "wn_g1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "d1": "wq_d1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Bg4",
+   "color": "b",
+   "type": "b",
+   "moves": [
+    [
+     "bb_c8",
+     "c8",
+     "g4"
+    ]
+   ],
+   "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "d6": "bp_d7",
+    "e5": "bp_e7",
+    "d4": "wp_d2",
+    "e4": "wp_e2",
+    "g4": "bb_c8",
+    "f3": "wn_g1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "d1": "wq_d1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "dxe5",
+   "color": "w",
+   "type": "p",
+   "moves": [
+    [
+     "wp_d2",
+     "d4",
+     "e5"
+    ]
+   ],
+   "captured": "bp_e7",
+   "fen": "rn1qkbnr/ppp2ppp/3p4/4P3/4P1b1/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "d6": "bp_d7",
+    "e5": "wp_d2",
+    "e4": "wp_e2",
+    "g4": "bb_c8",
+    "f3": "wn_g1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "d1": "wq_d1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Bxf3",
+   "color": "b",
+   "type": "b",
+   "moves": [
+    [
+     "bb_c8",
+     "g4",
+     "f3"
+    ]
+   ],
+   "captured": "wn_g1",
+   "fen": "rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5b2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "d6": "bp_d7",
+    "e5": "wp_d2",
+    "e4": "wp_e2",
+    "f3": "bb_c8",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "d1": "wq_d1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Qxf3",
+   "color": "w",
+   "type": "q",
+   "moves": [
+    [
+     "wq_d1",
+     "d1",
+     "f3"
+    ]
+   ],
+   "captured": "bb_c8",
+   "fen": "rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5Q2/PPP2PPP/RNB1KB1R b KQkq - 0 5",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "d6": "bp_d7",
+    "e5": "wp_d2",
+    "e4": "wp_e2",
+    "f3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "dxe5",
+   "color": "b",
+   "type": "p",
+   "moves": [
+    [
+     "bp_d7",
+     "d6",
+     "e5"
+    ]
+   ],
+   "captured": "wp_d2",
+   "fen": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e5": "bp_d7",
+    "e4": "wp_e2",
+    "f3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "e1": "wk_e1",
+    "f1": "wb_f1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Bc4",
+   "color": "w",
+   "type": "b",
+   "moves": [
+    [
+     "wb_f1",
+     "f1",
+     "c4"
+    ]
+   ],
+   "fen": "rn1qkbnr/ppp2ppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R b KQkq - 1 6",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "g8": "bn_g8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e5": "bp_d7",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "f3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Nf6",
+   "color": "b",
+   "type": "n",
+   "moves": [
+    [
+     "bn_g8",
+     "g8",
+     "f6"
+    ]
+   ],
+   "fen": "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "e5": "bp_d7",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "f3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Qb3",
+   "color": "w",
+   "type": "q",
+   "moves": [
+    [
+     "wq_d1",
+     "f3",
+     "b3"
+    ]
+   ],
+   "fen": "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R b KQkq - 3 7",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "d8": "bq_d8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "e5": "bp_d7",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Qe7",
+   "color": "b",
+   "type": "q",
+   "moves": [
+    [
+     "bq_d8",
+     "d8",
+     "e7"
+    ]
+   ],
+   "fen": "rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R w KQkq - 4 8",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "e5": "bp_d7",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "b1": "wn_b1",
+    "c1": "wb_c1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Nc3",
+   "color": "w",
+   "type": "n",
+   "moves": [
+    [
+     "wn_b1",
+     "b1",
+     "c3"
+    ]
+   ],
+   "fen": "rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R b KQkq - 5 8",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "c7": "bp_c7",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "e5": "bp_d7",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "c3": "wn_b1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "c1": "wb_c1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "c6",
+   "color": "b",
+   "type": "p",
+   "moves": [
+    [
+     "bp_c7",
+     "c7",
+     "c6"
+    ]
+   ],
+   "fen": "rn2kb1r/pp2qppp/2p2n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R w KQkq - 0 9",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "c6": "bp_c7",
+    "f6": "bn_g8",
+    "e5": "bp_d7",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "c3": "wn_b1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "c1": "wb_c1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Bg5",
+   "color": "w",
+   "type": "b",
+   "moves": [
+    [
+     "wb_c1",
+     "c1",
+     "g5"
+    ]
+   ],
+   "fen": "rn2kb1r/pp2qppp/2p2n2/4p1B1/2B1P3/1QN5/PPP2PPP/R3K2R b KQkq - 1 9",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "b7": "bp_b7",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "c6": "bp_c7",
+    "f6": "bn_g8",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "c3": "wn_b1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "b5",
+   "color": "b",
+   "type": "p",
+   "moves": [
+    [
+     "bp_b7",
+     "b7",
+     "b5"
+    ]
+   ],
+   "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "c6": "bp_c7",
+    "f6": "bn_g8",
+    "b5": "bp_b7",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "c3": "wn_b1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Nxb5",
+   "color": "w",
+   "type": "n",
+   "moves": [
+    [
+     "wn_b1",
+     "c3",
+     "b5"
+    ]
+   ],
+   "captured": "bp_b7",
+   "fen": "rn2kb1r/p3qppp/2p2n2/1N2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 10",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "c6": "bp_c7",
+    "f6": "bn_g8",
+    "b5": "wn_b1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "cxb5",
+   "color": "b",
+   "type": "p",
+   "moves": [
+    [
+     "bp_c7",
+     "c6",
+     "b5"
+    ]
+   ],
+   "captured": "wn_b1",
+   "fen": "rn2kb1r/p3qppp/5n2/1p2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R w KQkq - 0 11",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "b5": "bp_c7",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "c4": "wb_f1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Bxb5+",
+   "color": "w",
+   "type": "b",
+   "moves": [
+    [
+     "wb_f1",
+     "c4",
+     "b5"
+    ]
+   ],
+   "captured": "bp_c7",
+   "fen": "rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 11",
+   "after": {
+    "a8": "br_a8",
+    "b8": "bn_b8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "b5": "wb_f1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Nbd7",
+   "color": "b",
+   "type": "n",
+   "moves": [
+    [
+     "bn_b8",
+     "b8",
+     "d7"
+    ]
+   ],
+   "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+   "after": {
+    "a8": "br_a8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "bn_b8",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "b5": "wb_f1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "a1": "wr_a1",
+    "e1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "O-O-O",
+   "color": "w",
+   "type": "k",
+   "moves": [
+    [
+     "wk_e1",
+     "e1",
+     "c1"
+    ],
+    [
+     "wr_a1",
+     "a1",
+     "d1"
+    ]
+   ],
+   "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R b kq - 2 12",
+   "after": {
+    "a8": "br_a8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "bn_b8",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "b5": "wb_f1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "d1": "wr_a1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Rd8",
+   "color": "b",
+   "type": "r",
+   "moves": [
+    [
+     "br_a8",
+     "a8",
+     "d8"
+    ]
+   ],
+   "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+   "after": {
+    "d8": "br_a8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "bn_b8",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "b5": "wb_f1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "d1": "wr_a1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Rxd7",
+   "color": "w",
+   "type": "r",
+   "moves": [
+    [
+     "wr_a1",
+     "d1",
+     "d7"
+    ]
+   ],
+   "captured": "bn_b8",
+   "fen": "3rkb1r/p2Rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R b k - 0 13",
+   "after": {
+    "d8": "br_a8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "wr_a1",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "b5": "wb_f1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Rxd7",
+   "color": "b",
+   "type": "r",
+   "moves": [
+    [
+     "br_a8",
+     "d8",
+     "d7"
+    ]
+   ],
+   "captured": "wr_a1",
+   "fen": "4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R w k - 0 14",
+   "after": {
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "br_a8",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "b5": "wb_f1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "h1": "wr_h1"
+   }
+  },
+  {
+   "san": "Rd1",
+   "color": "w",
+   "type": "r",
+   "moves": [
+    [
+     "wr_h1",
+     "h1",
+     "d1"
+    ]
+   ],
+   "fen": "4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 1 14",
+   "after": {
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "br_a8",
+    "e7": "bq_d8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "f6": "bn_g8",
+    "b5": "wb_f1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "d1": "wr_h1"
+   }
+  },
+  {
+   "san": "Qe6",
+   "color": "b",
+   "type": "q",
+   "moves": [
+    [
+     "bq_d8",
+     "e7",
+     "e6"
+    ]
+   ],
+   "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15",
+   "after": {
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "br_a8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e6": "bq_d8",
+    "f6": "bn_g8",
+    "b5": "wb_f1",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "d1": "wr_h1"
+   }
+  },
+  {
+   "san": "Bxd7+",
+   "color": "w",
+   "type": "b",
+   "moves": [
+    [
+     "wb_f1",
+     "b5",
+     "d7"
+    ]
+   ],
+   "captured": "br_a8",
+   "fen": "4kb1r/p2B1ppp/4qn2/4p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 0 15",
+   "after": {
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "wb_f1",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e6": "bq_d8",
+    "f6": "bn_g8",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "d1": "wr_h1"
+   }
+  },
+  {
+   "san": "Nxd7",
+   "color": "b",
+   "type": "n",
+   "moves": [
+    [
+     "bn_g8",
+     "f6",
+     "d7"
+    ]
+   ],
+   "captured": "wb_f1",
+   "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+   "after": {
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "bn_g8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e6": "bq_d8",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "b3": "wq_d1",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "d1": "wr_h1"
+   }
+  },
+  {
+   "san": "Qb8+",
+   "color": "w",
+   "type": "q",
+   "moves": [
+    [
+     "wq_d1",
+     "b3",
+     "b8"
+    ]
+   ],
+   "fen": "1Q2kb1r/p2n1ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 b k - 1 16",
+   "after": {
+    "b8": "wq_d1",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "d7": "bn_g8",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e6": "bq_d8",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "d1": "wr_h1"
+   }
+  },
+  {
+   "san": "Nxb8",
+   "color": "b",
+   "type": "n",
+   "moves": [
+    [
+     "bn_g8",
+     "d7",
+     "b8"
+    ]
+   ],
+   "captured": "wq_d1",
+   "fen": "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17",
+   "after": {
+    "b8": "bn_g8",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e6": "bq_d8",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1",
+    "d1": "wr_h1"
+   }
+  },
+  {
+   "san": "Rd8#",
+   "color": "w",
+   "type": "r",
+   "moves": [
+    [
+     "wr_h1",
+     "d1",
+     "d8"
+    ]
+   ],
+   "fen": "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 1 17",
+   "after": {
+    "b8": "bn_g8",
+    "d8": "wr_h1",
+    "e8": "bk_e8",
+    "f8": "bb_f8",
+    "h8": "br_h8",
+    "a7": "bp_a7",
+    "f7": "bp_f7",
+    "g7": "bp_g7",
+    "h7": "bp_h7",
+    "e6": "bq_d8",
+    "e5": "bp_d7",
+    "g5": "wb_c1",
+    "e4": "wp_e2",
+    "a2": "wp_a2",
+    "b2": "wp_b2",
+    "c2": "wp_c2",
+    "f2": "wp_f2",
+    "g2": "wp_g2",
+    "h2": "wp_h2",
+    "c1": "wk_e1"
+   }
+  }
+ ]
+}

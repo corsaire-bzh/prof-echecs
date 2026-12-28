@@ -28,6 +28,10 @@ export function quit(p, color, now) {
   p.draw = p.again = null;
   return !!p.players[other(color)].left;
 }
+// Ce qu'un joueur voyait en décidant de partir : numéro de la partie, accord donné, partie finie. Rien de plus, rien de moins.
+export const isSeen = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === 'n,ok,over'
+  && Number.isSafeInteger(v.n) && v.n > 0 && typeof v.ok === 'boolean' && typeof v.over === 'boolean';
+export const sameView = (p, v) => v.n === p.n && v.ok === accepted(p) && v.over === !!p.result;
 export function replay(moves) {
   const chess = new Chess();
   for (const u of moves) chess.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });

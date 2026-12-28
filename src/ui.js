@@ -15,7 +15,11 @@ const P = {
 export const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 export const btn = (text, onclick, cls = '') => h('button', { class: `btn ${cls}`, onclick }, text);
 export const tool = (name, text, onclick, cls = '') => h('button', { class: cls, onclick, html: `${icon(name)}<span>${text}</span>` });
-export const head = (title, extra) => h('div', { class: 'head' }, h('button', { class: 'icon', 'aria-label': 'Retour', html: icon('back'), onclick: () => history.length > 1 ? history.back() : (location.hash = '') }), h('b', {}, title), extra);
+// Un écran peut retenir le départ : `fn(partir)` renvoie vrai s'il pose d'abord une question. Il remet null en se fermant.
+let hold = null;
+export const holdBack = (fn) => { hold = fn; };
+export const back = () => { const out = () => (history.length > 1 ? history.back() : (location.hash = '')); if (!hold?.(out)) out(); };
+export const head = (title, extra) => h('div', { class: 'head' }, h('button', { class: 'icon', 'aria-label': 'Retour', html: icon('back'), onclick: back }), h('b', {}, title), extra);
 export function coach() {
   const el = h('div', { class: 'coach', 'aria-live': 'polite' });
   el.say = (text, { kind = '', actions = [] } = {}) => {
@@ -30,4 +34,5 @@ export function sheet(title, items, text = []) {
   d.onclick = (e) => { if (e.target === d) d.close(); };
   d.onclose = () => d.remove();
   document.body.append(d); d.showModal();
+  return d;
 }

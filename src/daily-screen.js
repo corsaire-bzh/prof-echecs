@@ -14,20 +14,32 @@ const score = (results) => `${results.filter(Boolean).length} sur ${KINDS.length
 export function dailyRow(go) {
   const day = dayOf(), state = store.daily, results = resultsOf(state, day), done = isDone(state, day), streak = streakOf(state, day);
   const note = done ? `${score(results)} du premier coup. Reviens demain !` : results.length ? `Position ${results.length + 1} sur ${KINDS.length}` : `${KINDS.length} positions à trouver`;
-  return h('button', { class: 'row', onclick: () => go('daily') }, h('span', {}, 'Défi du jour', h('small', {}, note, streak ? `${done ? '' : '.'} Série : ${days(streak)}` : '')), h('em', {}, done ? 'Fait' : results.length ? 'Continuer' : 'Jouer'));
+  return h('button', { class: 'row i-etoile', onclick: () => go('daily') }, h('span', {}, 'Défi du jour', h('small', {}, note, streak ? `${done ? '' : '.'} Série : ${days(streak)}` : '')), h('em', {}, done ? 'Fait' : results.length ? 'Continuer' : 'Jouer'));
 }
 
 export function dailyScreen(root, _, go) {
   const day = dayOf(), puzzles = challengeOf(day);
   let leave = null;
+  // Réponses données ici. Une écriture ratée est refaite à la réponse suivante, chaque réponse à sa place.
+  const given = [];
+  const keep = () => store.changeDaily((state) => {
+    for (let i; (i = resultsOf(state, day).length) < KINDS.length && given[i] !== undefined;) state = record(state, day, given[i]);
+    return state;
+  });
   const show = (k, replay) => {
     leave?.(); leave = null; root.replaceChildren(); scrollTo(0, 0);
-    if (k < puzzles.length) leave = puzzle(root, puzzles[k], k, { next: () => show(k + 1, replay), judge: (ok) => { if (!replay) store.daily = record(store.daily, day, ok); } });
+    if (k < puzzles.length) leave = puzzle(root, puzzles[k], k, { next: () => show(k + 1, replay), judge: (ok) => { if (!replay) { given[k] = ok; keep(); } } });
     else end();
   };
   const end = () => {
+    if (!isDone(store.daily, day)) keep();
     const state = store.daily, results = resultsOf(state, day), streak = streakOf(state, day);
-    root.append(head('Défi du jour'), h('div', { class: 'big' }, `${results.filter(Boolean).length} / ${KINDS.length}`),
+    if (!isDone(state, day)) {
+      root.replaceChildren(head('Défi du jour'), h('p', {}, 'Tu es arrivé au bout ! Mais le téléphone n\'a pas réussi à noter toutes tes réponses.'), h('p', {}, 'Touche « Réessayer ». Si ça ne marche pas, demande à un adulte.'),
+        h('div', { class: 'stack', style: 'margin-top:18px' }, btn('Réessayer', end, 'go'), btn('Accueil', () => go(''))));
+      return;
+    }
+    root.replaceChildren(head('Défi du jour'), h('div', { class: 'big' }, `${results.filter(Boolean).length} / ${KINDS.length}`),
       h('p', {}, results.every(Boolean) ? 'Tout trouvé du premier coup, bravo !' : 'Défi terminé. Un nouveau t\'attend demain.'),
       h('p', { class: 'soft' }, `Série : ${days(streak)} d'affilée. Record : ${days(state.best)}.`),
       h('div', { class: 'stack' }, KINDS.map((x, i) => h('div', { class: 'row' }, h('span', {}, x.name), h('em', {}, results[i] ? 'Du premier coup' : 'À revoir')))),

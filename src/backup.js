@@ -8,9 +8,9 @@ import { collect, dueNow } from './review.js';
 
 const APP = 'prof-echecs', VERSION = 1;
 export const MAX = 3e6; // octets : une vraie progression en fait dix fois moins
-const ONLINE = 'distance', BEFORE = 'avant-restauration';
-// Jamais dans un fichier : les clés des parties à distance ouvrent ces parties, et la copie de secours doublerait la taille.
-const PRIVATE = [ONLINE, BEFORE];
+const ONLINE = 'distance', ENTRY = 'entree', BEFORE = 'avant-restauration', DOING = 'restauration-en-cours';
+// Jamais dans un fichier, et jamais touchés par une restauration : les clés des parties à distance ouvrent ces parties, et les copies de secours doubleraient la taille.
+const PRIVATE = [ONLINE, ENTRY, BEFORE, DOING];
 
 const OBJECT = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const TEXT = (v) => typeof v === 'string', NUMBER = (v) => Number.isFinite(v), YES_NO = (v) => typeof v === 'boolean', COUNT = (v) => Number.isInteger(v) && v >= 0;
@@ -40,9 +40,13 @@ const SHAPES = {
   etapes: (v) => OBJECT(v) && Object.values(v).every(shape({ i: COUNT, key: TEXT }, ['i', 'key'])),
   defi: (v) => shape({ day: COUNT, results: (r) => listOf(YES_NO)(r) && r.length <= KINDS.length, last: COUNT, streak: COUNT, best: COUNT })(v) && (v.day === undefined) === (v.results === undefined),
 };
-const snapshot = (storage) => Object.fromEntries(Array.from({ length: storage.length }, (_, i) => storage.key(i)).sort().map((k) => [k, storage.getItem(k)]));
+// Lit les clés voulues. Une clé présente dont la valeur manque est illisible, pas absente : erreur.
+const snapshot = (storage, want = () => true) => Object.fromEntries(Array.from({ length: storage.length }, (_, i) => storage.key(i)).filter((k) => k === null || want(k)).sort().map((k) => {
+  const v = k === null ? null : storage.getItem(k);
+  if (v === null) throw new Error('Mémoire illisible');
+  return [k, v];
+}));
 const shared = (data) => Object.fromEntries(Object.entries(data).filter(([k]) => !PRIVATE.includes(k)));
-const replaceAll = (storage, data) => { storage.clear(); for (const [k, v] of Object.entries(data)) storage.setItem(k, v); };
 
 export const exportText = (storage, now = Date.now()) => JSON.stringify({ app: APP, version: VERSION, date: now, data: shared(snapshot(storage)) }, null, 1);
 export const fileName = (now = new Date()) => `prof-echecs-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}.json`;
@@ -77,18 +81,60 @@ export function parseBackup(text) {
 
 // Remplace toute la progression, sauf les parties à distance de ce téléphone. L'ancienne est gardée à part.
 // `rescue` : l'accueil ne s'affiche plus. Une copie de secours déjà présente est alors la bonne : on ne la remplace pas.
-// En cas d'échec (mémoire pleine), tout redevient exactement comme avant.
+// Rien n'est jamais vidé : l'état de départ est d'abord copié dans DOING, qui ne disparaît qu'une fois tout écrit, ou tout remis comme avant.
+// L'erreur porte `partial` si une restauration reste à défaire : il faut alors recharger la page, et `repair` le fera avant tout autre écran.
 export function restore(storage, { data }, { rescue = false, now = Date.now() } = {}) {
-  const before = snapshot(storage);
-  const copy = rescue && previous(storage) ? before[BEFORE] : JSON.stringify({ date: now, data: shared(before) });
+  // Pas de réparation ici : elle remettrait une ancienne progression par-dessus ce qui a été joué depuis l'ouverture.
+  let left = true;
+  try { left = !!unfinished(storage); } catch (e) { console.error(e); }
+  if (left) throw Object.assign(new Error('Une restauration précédente n\'est pas réparée'), { partial: true });
+  const before = snapshot(storage), next = shared(data), start = { date: now, data: shared(before), before: before[BEFORE] ?? null };
+  const copy = rescue && readCopy(start.before) ? start.before : JSON.stringify({ date: now, data: start.data });
+  storage.setItem(DOING, JSON.stringify(start)); // sans place pour cette copie, on ne touche à rien d'autre
   try {
-    storage.setItem(BEFORE, copy); // d'abord : sans place pour la copie, on ne touche à rien d'autre
-    replaceAll(storage, { ...shared(data), ...(before[ONLINE] !== undefined && { [ONLINE]: before[ONLINE] }), [BEFORE]: copy });
-  } catch (e) { replaceAll(storage, before); throw e; }
+    for (const [k, v] of Object.entries(next)) storage.setItem(k, v);
+    for (const k of Object.keys(start.data)) if (!Object.hasOwn(next, k)) storage.removeItem(k);
+    storage.setItem(BEFORE, copy);
+    storage.removeItem(DOING);
+  } catch (e) { if (!undo(storage, start)) e.partial = true; throw e; }
 }
+// Remet l'état de départ, valeur par valeur. Une écriture qui échoue n'arrête pas les autres. Renvoie vrai si tout est revenu.
+function undo(storage, { data, before }) {
+  const goal = { ...data, ...(before !== null && { [BEFORE]: before }) };
+  // Deux essais, pour passer une panne d'un instant.
+  for (let i = 0; i < 2; i++) {
+    let ok = true, now;
+    const step = (work) => { try { work(); } catch { ok = false; } };
+    // Tout est lu avant d'écrire. Une seule valeur illisible : on n'écrit rien. Les parties à distance ne servent pas ici.
+    try { now = snapshot(storage, (k) => k === BEFORE || !PRIVATE.includes(k)); } catch { continue; }
+    const growth = ([k, v]) => v.length - (now[k]?.length ?? 0);
+    // D'abord ce qui libère de la place, puis ce qui en prend : l'état de départ tenait, donc il tient encore.
+    for (const k of Object.keys(now)) if (!Object.hasOwn(goal, k)) step(() => storage.removeItem(k));
+    for (const [k, v] of Object.entries(goal).sort((a, b) => growth(a) - growth(b))) if (now[k] !== v) step(() => storage.setItem(k, v));
+    if (ok) step(() => storage.removeItem(DOING));
+    if (ok) return true;
+  }
+  return false;
+}
+// La restauration restée en plan : son état de départ, ou null. Lève une erreur si la mémoire est illisible.
+// Une marque invalide ne permet de rien remettre : elle compte comme absente, et reste où elle est. L'accueil s'ouvre.
+function unfinished(storage) {
+  const text = snapshot(storage, (k) => k === DOING)[DOING];
+  let v;
+  try { v = JSON.parse(text ?? null); } catch { return null; }
+  return OBJECT(v?.data) && Object.values(v.data).every(TEXT) && (v.before === null || TEXT(v.before)) ? v : null;
+}
+// À l'ouverture, avant tout écran. Une restauration interrompue (appli fermée, mémoire pleine) : on revient à la progression d'avant.
+// Renvoie faux s'il reste à réparer, ou si la mémoire est illisible : rien ne doit alors être joué ni écrit.
+export function repair(storage) {
+  let start;
+  try { start = unfinished(storage); } catch (e) { console.error(e); return false; }
+  return !start || undo(storage, start);
+}
+const readCopy = (text) => { try { const v = JSON.parse(text); return OBJECT(v?.data) && Object.values(v.data).every(TEXT) ? v : null; } catch { return null; } };
 // La progression d'avant la dernière restauration : { date, data }, ou null.
 export function previous(storage) {
-  try { const v = JSON.parse(storage.getItem(BEFORE)); return OBJECT(v?.data) && Object.values(v.data).every(TEXT) ? v : null; } catch { return null; }
+  try { return readCopy(storage.getItem(BEFORE)); } catch { return null; }
 }
 // Échange la progression actuelle et celle d'avant : rien n'est perdu.
 export function putBack(storage) {
