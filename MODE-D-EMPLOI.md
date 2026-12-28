@@ -64,7 +64,7 @@ Node.js est le programme gratuit qui fait tourner le jeu sur l'ordinateur. Deman
 
    La fenêtre affiche une adresse, en général `http://localhost:5173/`.
 
-5. Ouvre cette adresse dans ton navigateur. Le jeu est là !
+5. Ouvre cette adresse dans ton navigateur. Une petite vidéo peut se lancer : clique dessus pour la passer. Le jeu est là !
 
 <img src="mode-d-emploi/ordinateur.png" width="700" alt="Le jeu ouvert dans le navigateur de l'ordinateur">
 
@@ -196,9 +196,11 @@ Cette étape est plus longue et se fait avec un parent.
 
 Pense à désactiver le débogage USB quand tu as fini.
 
-**Retrouve ta progression.** Dans le jeu d'origine, touche « Sauvegarder ma progression ». Dans le tien, touche « Restaurer une progression » et choisis ce fichier. Les parties à distance en cours ne sont pas dans ce fichier : elles restent dans le jeu d'origine.
+**Retrouve ta progression.** Sur l'accueil du jeu d'origine, touche la petite roue en haut à gauche, puis « Sauvegarder ma progression ». Dans ton jeu, touche la même roue, puis « Restaurer une progression », et choisis ce fichier. Les parties à distance en cours ne sont pas dans ce fichier : elles restent dans le jeu d'origine.
 
 Choisis ce fichier avec un parent, et prends seulement une sauvegarde faite par toi ou ta famille. Garde-la pour toi : elle contient l'historique de tes parties.
+
+<img src="mode-d-emploi/reglages.png" width="600" alt="À gauche, la petite roue entourée sur l'accueil. À droite, la boîte Réglages, avec la musique et la progression">
 
 ## Ça ne marche pas ?
 

@@ -17,7 +17,7 @@ class El {
   set innerHTML(v) { const text = v.replace(/<[^>]*>/g, ''); this.replaceChildren(...(v.match(/<(div|svg)/g) || []).map((x) => new El(x.slice(1))), ...(text ? [text] : [])); }
   get textContent() { return this.text ?? this.kids.map((k) => k.textContent).join(' '); } set textContent(v) { this.kids = []; this.append(v); }
   all(tag) { return this.kids.flatMap((k) => [...(k.tag === tag ? [k] : []), ...k.all(tag)]); } querySelectorAll(tag) { return this.all(tag); }
-  remove() { if (this.up) this.up.kids = this.up.kids.filter((k) => k !== this); } showModal() {} close() { this.remove(); }
+  remove() { if (this.up) this.up.kids = this.up.kids.filter((k) => k !== this); } showModal() { this.open = true; } close() { this.open = false; this.remove(); }
 }
 const app = new El('main'), body = new El('body'), kept = new Map(), listeners = [];
 let hash = '', state = null;
@@ -34,6 +34,7 @@ await import('../src/main.js');
 const settle = async () => { for (let i = 0; i < 6; i++) await new Promise(setImmediate); };
 const show = (route) => { body.kids = []; location.hash = route; };
 const press = (root, text) => { const b = root.all('button').filter((x) => x.textContent.includes(text)).at(-1); assert.ok(b, `bouton « ${text} » dans : ${root.textContent.slice(0, 300)}`); return b.onclick(); };
+const gear = () => app.all('button').find((b) => b.attrs['aria-label']?.startsWith('Réglages')).onclick();
 const menu = () => app.all('button').find((b) => b.attrs['aria-label'] === 'Menu').onclick();
 const at = (id, i) => ({ i, key: stepKey(lessonOf(id).steps[i]) });
 const FEN = 'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2', MOMENT = { ply: 2, fen: FEN, phase: 'ouverture', kind: 'gaffe', loss: 60, theme: 'mat_subi', text: 'Mat.', played: 'g2g4', playedSan: 'g4', best: 'e2e4', bestSan: 'e4', why: [] };
@@ -55,7 +56,7 @@ const CASES = {
   'étapes : leçon terminée': { key: 'etapes', start: { etapes: { echec: at('echec', 3), pieces: at('pieces', 2) } }, act: async () => { show('lesson/echec'); press(app, 'Suite'); await settle(); }, stays: (v) => v.pieces?.i === 2, done: (v) => !v.echec },
   'défi : réponse donnée': { key: 'defi', start: { defi: { day: TODAY, results: [true], last: TODAY - 1, streak: 4, best: 9 } }, act: async () => { show('daily'); press(app, 'Solution'); await settle(); }, stays: (v) => v.day === TODAY && v.results[0] === true && v.results.length <= 2 && v.streak === 4 && v.best === 9 && v.last === TODAY - 1, done: (v) => v.results.length === 2 && v.results[1] === false },
   'défi : dernière réponse, série prolongée': { key: 'defi', start: { defi: { day: TODAY, results: [true, true], last: TODAY - 1, streak: 9, best: 9 } }, act: async () => { show('daily'); press(app, 'Solution'); await settle(); }, stays: (v) => v.results.length >= 2 && v.results[0] && v.results[1] && v.best >= 9 && v.streak >= 9, done: (v) => v.streak === 10 && v.best === 10 && v.last === TODAY },
-  'réglages : musique': { key: 'reglages', start: { reglages: { help: false, music: true, track: 'foret', level: 'moyen', color: 'r', mode: 'cachee', file: 'c' } }, act: async () => { show('words'); show(''); press(app, 'Aucune'); await settle(); }, stays: (v) => v.help === false && v.level === 'moyen' && v.color === 'r' && v.mode === 'cachee' && v.file === 'c', done: (v) => v.music === false },
+  'réglages : musique': { key: 'reglages', start: { reglages: { help: false, music: true, track: 'foret', level: 'moyen', color: 'r', mode: 'cachee', file: 'c' } }, act: async () => { show('words'); show(''); gear(); press(body, 'Aucune'); await settle(); }, stays: (v) => v.help === false && v.level === 'moyen' && v.color === 'r' && v.mode === 'cachee' && v.file === 'c', done: (v) => v.music === false },
   'réglages : nouvelle partie': { key: 'reglages', start: { reglages: { help: false, music: false, track: 'foret', level: 'moyen', color: 'w', mode: 'normal', file: 'c' } }, act: async () => { show('new'); press(app, 'Noirs'); press(app, 'Commencer'); await settle(); }, stays: (v) => v.help === false && v.music === false && v.track === 'foret', done: (v) => v.color === 'b' && v.file === 'c' },
   'réglages : aide du professeur': { key: 'reglages', start: { reglages: { help: true, music: false, track: 'foret', level: 'moyen', color: 'r', file: 'c' }, partie: { id: 'p1', date: 4, level: 'facile', color: 'w', moves: [], ply: 0 } }, act: async () => { show('play'); await settle(); menu(); press(body, 'Aide du professeur'); await settle(); }, stays: (v) => v.music === false && v.track === 'foret' && v.color === 'r' && v.file === 'c', done: (v) => v.help === false },
 };
@@ -156,5 +157,14 @@ test('défi : « bravo » seulement quand les trois réponses sont notées', asy
 });
 test('restaurer : on rappelle d\'abord de choisir avec un parent', () => {
   load({}); show(''); const create = document.createElement; let picked = 0; document.createElement = (tag) => { const e = create(tag); if (tag === 'input') e.click = () => { picked++; }; return e; };
-  try { press(app, 'Restaurer une progression'); assert.equal(picked, 0); assert.match(body.textContent, /Choisis avec un parent une sauvegarde faite par toi ou ta famille\./); press(body, 'Choisir le fichier'); assert.equal(picked, 1); } finally { document.createElement = create; }
+  try { gear(); press(body, 'Restaurer une progression'); assert.equal(picked, 0); assert.match(body.textContent, /Choisis avec un parent une sauvegarde faite par toi ou ta famille\./); press(body, 'Choisir le fichier'); assert.equal(picked, 1); } finally { document.createElement = create; }
+});
+test('roue de l\'accueil : musique et progression dans une boîte, qui reste ouverte jusqu\'à ce qu\'on la ferme', () => {
+  load({ reglages: { music: true, track: 'foret', level: 'moyen' } }); show(''); const titles = () => body.all('dialog').map((d) => d.all('h2')[0].textContent), on = () => body.all('button').filter((b) => b.attrs['aria-pressed'] === 'true').map((b) => b.textContent);
+  assert.doesNotMatch(app.textContent, /Musique|Jazz manouche|Sauvegarder|Restaurer/); assert.match(app.all('button')[0].attrs['aria-label'], /^Réglages : musique et progression$/);
+  gear(); assert.deepEqual([titles(), on()], [['Réglages'], ['Forêt lumineuse']]); assert.match(body.textContent, /Sauvegarder ma progression.*Restaurer une progression/);
+  press(body, 'Jazz manouche'); assert.deepEqual([titles(), on(), saved('reglages').track, saved('reglages').level], [['Réglages'], ['Jazz manouche'], 'manouche', 'moyen']); press(body, 'Fermer'); assert.deepEqual(titles(), []);
+  gear(); assert.deepEqual(on(), ['Jazz manouche']); press(body, 'Restaurer une progression'); assert.deepEqual(titles(), ['Réglages', 'Restaurer une progression']);
+  // Retour d'Android : la fenêtre du dessus, puis celle du dessous, puis on quitte.
+  assert.equal(globalThis.appBack(), true); assert.deepEqual(titles(), ['Réglages']); assert.equal(globalThis.appBack(), true); assert.deepEqual(titles(), []); assert.equal(globalThis.appBack(), false);
 });

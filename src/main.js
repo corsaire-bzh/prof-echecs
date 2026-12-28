@@ -1,6 +1,6 @@
 import { aboutScreen } from './about.js';
 import { repair } from './backup.js';
-import { backupRows, rescueScreen, unfinishedScreen } from './backup-ui.js';
+import { rescueScreen, unfinishedScreen } from './backup-ui.js';
 import { Board, pieceSvg } from './board.js';
 import { dailyRow, dailyScreen } from './daily-screen.js';
 import { dayOf } from './daily.js';
@@ -8,10 +8,11 @@ import { Engine } from './engine.js';
 import { Game, LEVELS } from './game.js';
 import { playIntro } from './intro.js';
 import { analysisScreen, lessonScreen, lessonsScreen, momentScreen, nextLesson, progressOf, progressScreen, reviewScreen, reviewsDue } from './learn.js';
-import { CHOICES, choiceOf, setMusic, withChoice } from './music.js';
+import { choiceOf, setMusic } from './music.js';
 import { friendScreen, friendsScreen, onlineRow } from './online-screen.js';
 import { playScreen } from './play.js';
 import { suggestLevel } from './progress.js';
+import { settingsButton } from './settings.js';
 import { store } from './store.js';
 import { back, btn, h, head, sheet } from './ui.js';
 import { yoursRow, yoursScreen } from './yours.js';
@@ -36,7 +37,7 @@ const moveNo = (game) => Math.floor(game.ply / 2) + 1;
 function home(root) {
   root.className = 'home';
   const active = current(), next = nextLesson();
-  root.append(h('h1', {}, 'Prof d\'échecs'), h('p', { class: 'soft' }, 'Joue, comprends tes erreurs, progresse.'), h('div', { class: 'stack', style: 'margin-top:18px' },
+  root.append(settingsButton(), h('h1', {}, 'Prof d\'échecs'), h('p', { class: 'soft' }, 'Joue, comprends tes erreurs, progresse.'), h('div', { class: 'stack', style: 'margin-top:18px' },
     active && btn('Reprendre la partie', () => go('play'), 'go'),
     btn('Nouvelle partie', () => go('new'), active ? '' : 'go'), dailyRow(go), onlineRow(go)));
   if (next) root.append(h('h2', {}, store.lessons.length ? 'Ta prochaine leçon' : 'Tu débutes ? Commence ici'), h('button', { class: 'row i-pion', onclick: () => go(`lesson/${next.id}`) }, h('span', {}, next.title, progressOf(next) && h('small', {}, progressOf(next))), h('em', {}, progressOf(next) ? 'Reprendre' : 'Ouvrir')));
@@ -45,12 +46,6 @@ function home(root) {
   root.append(h('h2', {}, 'Apprendre'), h('div', { class: 'stack' }, [['lessons', 'Leçons', 'Bases, ouverture, milieu de jeu, finale, défis', 'livre'], ['progress', 'Mes progrès', 'Parties, analyses, erreurs fréquentes', 'marches'], ['words', 'Lexique', 'Les mots des échecs, expliqués simplement', 'bulle']]
     .map(([r, t, s, i]) => h('button', { class: `row i-${i}`, onclick: () => go(r) }, h('span', {}, t, h('small', {}, s))))));
   root.append(h('h2', {}, 'Inventer'), yoursRow(go));
-  const musics = h('div', { class: 'seg', style: 'grid-template-columns:1fr 1fr', role: 'group', 'aria-label': 'Musique' });
-  const drawMusics = () => musics.replaceChildren(...CHOICES.map(({ id, name }) => h('button', { style: 'min-height:52px', 'aria-pressed': String(choiceOf(store.settings) === id), onclick: () => {
-    store.changeSettings((s) => withChoice(s, id)); setMusic(store.settings); drawMusics();
-  } }, name)));
-  drawMusics();
-  root.append(h('h2', {}, 'Réglages'), h('p', { class: 'soft' }, 'Musique'), musics, ...backupRows());
 }
 function newGame(root) {
   const advice = suggestLevel(store.history), opened = store.settings, s = { ...opened, level: advice.id };
@@ -86,7 +81,7 @@ function newGame(root) {
     sheet('Remplacer ta partie ?', [['Garder ma partie', () => go.up('play'), 'go'], ['Commencer une nouvelle partie', start]], [`Tu as une partie en cours, au coup ${moveNo(game)}. Si tu en commences une nouvelle, tu ne pourras plus la reprendre.`]);
   };
   root.append(head('Nouvelle partie'), h('h2', {}, 'Mode de jeu'), modes, secret, h('h2', {}, 'Tu joues les'), colors, h('h2', {}, 'Niveau du professeur'), h('p', { class: 'soft' }, advice.why), levels,
-    h('div', { style: 'position:sticky;bottom:0;padding:12px 0 calc(env(safe-area-inset-bottom) + 12px);background:var(--bg);margin-bottom:-14px' }, btn('Commencer', ask, 'go')));
+    h('div', { style: 'position:sticky;bottom:0;padding:12px 0 calc(var(--bas) + 12px);background:var(--bg);margin-bottom:-14px' }, btn('Commencer', ask, 'go')));
 }
 const WORDS = [
   ['Échec', 'Ton roi est attaqué. Tu dois réagir tout de suite.'], ['Échec et mat', 'Le roi est attaqué et ne peut pas s\'en sortir : la partie est finie.'], ['Pat', 'Le joueur n\'est pas en échec mais n\'a aucun coup légal. La partie est nulle.'],
@@ -143,7 +138,7 @@ else {
 // Appelé par le bouton Retour d'Android (MainActivity). Renvoie false sur l'accueil.
 window.appBack = () => {
   if (intro) { intro.skip(); return true; }
-  const d = document.querySelector('dialog[open]');
+  const d = [...document.querySelectorAll('dialog')].filter((x) => x.open).at(-1); // celle du dessus
   if (d) { d.close(''); return true; }
   if (!location.hash.slice(1)) return false;
   back();

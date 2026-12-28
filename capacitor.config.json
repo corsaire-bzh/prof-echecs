@@ -1,1 +1,1 @@
-{ "appId": "com.profechecs.app", "appName": "Prof d'échecs", "webDir": "dist", "backgroundColor": "#c9e8fb", "plugins": { "SystemBars": { "style": "LIGHT" } } }
+{ "appId": "com.profechecs.app", "appName": "Prof d'échecs", "webDir": "dist", "backgroundColor": "#c9e8fb", "plugins": { "SystemBars": { "style": "LIGHT", "insetsHandling": "css" } } }

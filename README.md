@@ -19,6 +19,7 @@ Cette page permet à chacun de lire le code du jeu, c'est-à-dire de voir exacte
 - **Des parties à distance plus faciles à retrouver.** « Mes parties » indique contre qui on joue, qui doit jouer, le numéro de la partie et quand elle a commencé. Les parties finies sont gardées dans « Mes progrès ».
 - **Moins de mauvaises surprises.** Le jeu prévient avant de remplacer une partie en cours, et il explique ce qu'est un pat quand il arrive.
 - **Une progression mieux protégée.** Si le téléphone n'arrive pas à enregistrer une partie finie, le jeu le dit et propose de réessayer. Une restauration interrompue est réparée à l'ouverture suivante.
+- **Les réglages réunis.** Une petite roue, en haut de l'accueil, ouvre la musique, la sauvegarde et la restauration.
 - **« Faites-en votre jeu ».** Cette page du jeu invite à le modifier et mène aux deux guides ci-dessous.
 
 ## Faites-en votre jeu !
@@ -63,10 +64,11 @@ Capacitor, Vite et JavaScript, avec le moteur Stockfish. Tout marche hors ligne,
 - `src/progress.js` : niveau conseillé
 - `src/backup*.js`, `BackupPlugin.java` : sauvegarde de la progression dans un fichier, et restauration. Les clés des parties à distance n'y sont pas.
 - `src/music.js` : musiques
+- `src/settings.js` : la roue de l'accueil et sa boîte « Réglages »
 - `src/online*.js`, `serveur/` : jeu à distance
 - `src/yours.js` : page « Faites-en votre jeu »
 - `src/intro.js`, `public/intro-prof-echecs.mp4` : vidéo de démarrage. Les scripts qui l'ont créée sont dans [video-intro/](video-intro/LISEZ-MOI.md)
-- `src/style.css`, `public/dessins`, `public/polices` : style « Grand ciel »
+- `src/style.css`, `public/dessins`, `public/polices` : style « Grand ciel », et les marges qui laissent la place aux touches d'Android
 - `android/` : projet Android
 
 ### Construire

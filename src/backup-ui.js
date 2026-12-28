@@ -1,4 +1,4 @@
-// Les deux boutons de l'accueil : sauvegarder la progression, la restaurer.
+// Les deux boutons de la boîte « Réglages » : sauvegarder la progression, la restaurer.
 import { exportText, fileName, pickFile, previous, putBack, readBackup, restore, saveFile } from './backup.js';
 import { store } from './store.js';
 import { btn, h, sheet } from './ui.js';
